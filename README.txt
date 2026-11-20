@@ -1,5 +1,33 @@
-LADME Route Explorer v3.1.5
-Build: 20261110-count-only-mode
+LADME Route Explorer v3.2.0
+Build: 20261120-live-classroom
+
+LIVE CLASSROOM
+See CLASSROOM-QUICKSTART.md for teacher and student instructions (EN/TH).
+Run python3 classroom_server.py --host 0.0.0.0 --port 8080, then open
+http://localhost:8080/classroom.html. The terminal shows the private teacher
+creation key. Create a room and share the computer's Wi-Fi address + room code.
+The live classroom uses a Python 3.9+ server and SQLite, both standard library.
+GitHub Pages runs the independent explorer; it cannot run live rooms by itself.
+No student accounts, names, scores, countdowns or rankings. Separate page,
+independent state. Class data expires after 12 hours; optional teacher export.
+
+EDIT / BUILD
+python3 build.py now generates index.html AND classroom.html.
+Classroom sources: src/classroom-template.html, src/classroom.css,
+src/classroom.js, src/classroom-lesson.json. Rebuild HTML after client edits.
+Restart the server after changing the bilingual lesson JSON or server code.
+
+TEST
+Existing: node test-app.cjs (and the existing test-*.cjs suites).
+Classroom UI/backend logic: node test-classroom.cjs
+Application + HTTP handlers: python3 -m unittest discover -s tests -v
+Real HTTP / 60-device exercise: node tests/classroom-http.cjs
+Optional real browser: node tests/classroom-browser.cjs (requires Playwright).
+See QA.md for actual results versus pending checks.
+
+BASE PROJECT NOTES (historical feature descriptions retained below)
+LADME Route Explorer v3.2.0
+Build: 20261120-live-classroom
 
 Open index.html in a browser. No installation or network access is needed.
 Four tabs: Anatomy, Drug journey, Pharmacology, Simulation. Simulation remains

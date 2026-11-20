@@ -1578,3 +1578,5 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 @media print{.language-control{display:none}}
 
 .visit-counter{max-width:1100px;margin:20px auto;padding:16px 20px;font-size:14px;line-height:1.6;color:#294f54}.visit-counter #visitCount{font-size:16px;font-weight:700}@media print{.visit-counter{display:none}}
+
+.classroom-invite{border:1px solid #8da99b;border-left:5px solid #a47b24;background:#f7f1de;border-radius:12px;padding:18px;margin:20px 0}.classroom-invite h3{margin-top:0}.classroom-link{display:inline-flex;align-items:center;min-height:46px;border-radius:8px;background:#075f59;color:#fff;padding:10px 16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.classroom-link:focus-visible{outline:3px solid #8a5200;outline-offset:3px}@media print{.classroom-invite{display:none}}

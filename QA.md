@@ -1,35 +1,38 @@
-# QA / test report — v3.1.5
-Build: 20261110-count-only-mode
+# QA / test report — v3.2.0
+Build: 20261120-live-classroom
 
 ## Passed — automated
-- Build and all nine Node suites, including test-counter.cjs.
-- Counter handles local file, successful hosted count, disabled backend,
-  invalid payload and fetch failure. Same-origin POST contains no client IP.
-- Thai counter label and model state preservation.
-- Original test-app.cjs unchanged; before/after numerical stdout identical.
-- Existing language, lesson, receptor, route, schedule, accumulation and mass-balance regressions.
+- `python3 build.py` generated index.html and classroom.html; Python compilation and JavaScript syntax checks passed.
+- All 9 existing Node suites passed, plus new `node test-classroom.cjs` (10 Node suites total).
+- Existing `test-app.cjs` is byte-identical to v3.1.5 and its before/after stdout is byte-identical. Core maxMassError 3.694822225952521e-13, minimumAmount 0. Original app logic before the translation catalogue differs only in version/build labels.
+- 15 Python application/HTTP-handler tests: teacher creation key, hashed token persistence, role authorization, pre-reveal privacy, revision and round guards, answer updates counted once, all six rounds, bilingual explanations, input limits, join/reconnect, demonstration synchronization, concurrent writes, capacity/expiry/delete, read-only polls, origin/content checks and private-file access denial.
+- Client/real-backend integration through a DOM adapter and Python JSON-lines bridge: teacher, student, restored device, EN/TH draft preservation, all six rounds, shared sliders, reflection, close, and localhost → classroom-IP share link.
+- Exact receptor fixtures: 50% partial occupancy → 20% response with 40% ceiling; agonist 25% + antagonist 50% occupancy → 25% response; antagonist 50% occupancy alone → 0% response.
+- `node tests/classroom-http.cjs`: real Python HTTP server, 60 concurrent student joins/submissions, unique learner numbers, exact 30/30 aggregate, teacher-only controls, reveal, locked answers, origin rejection, denied private files and teacher export.
+- The real server started and answered health/API requests in this environment. This supersedes earlier uncertainty about whether a local HTTP listener could run.
 
-## Pending
-- PHP syntax/runtime (PHP executable unavailable): concurrent writes, private
-  filesystem permissions, corrupted-log handling, pruning and live endpoint.
-- PHP host deployment with log access checked through file manager/SSH.
-- Real-browser counter and layouts at 320/390/1360 px, English/Thai text fit,
-  keyboard, reduced motion, print, screen-reader and real-phone touch checks.
-- Prior Chromium attempts failed before page load due to denied socket calls;
-  DOM tests are not visual/browser verification.
+## Pending — visual / classroom / manual
+- `node tests/classroom-browser.cjs` attempted. The HTTP server became ready, but Chromium failed before opening a page: `FATAL:chrome/browser/process_singleton_posix.cc:297 ... socket() failed: Operation not permitted`.
+- No screenshots or visual verification claimed. Browser script is included for repetition on a working machine: all four explorer tabs + teacher/student classroom at 320, 390, 1360 px in English and Thai; no sideways scroll; page errors; reduced motion; basic keyboard focus.
+- Full keyboard walkthrough, screen-reader pronunciation/announcements, Thai wrapping/SVG labels, 200% zoom, print layout, and real-phone touch checks.
+- Classroom Wi-Fi/firewall/device-isolation check and projector pass. Test one physical phone before teaching.
+- A production deployment, HTTPS reverse proxy and an actual 120-device load test. Cap is 120 joined devices; 60 concurrent HTTP clients were tested.
+- Existing PHP analytics runtime tests remain separate and pending (no PHP interpreter available).
 
-## Scope
-Page opens, not unique people. No third-party service, public IP display,
-authenticated admin interface, trusted-proxy parsing or bot filtering.
-IP records expire after the configured period on the next maintenance request;
-daily host cron is recommended for predictable cleanup. All-time count retained.
-No new illustrations or changes to the scientific models.
+## Scope and privacy decisions
+- Teacher-paced synchronous classroom over the included same-origin Python server. No video/audio, chat, student accounts, remote hosting or GitHub publication in this task.
+- Student answers/reasons use numbered devices. Before reveal students see their own answer only; after reveal they see own explanation and class totals. Written reasons remain teacher-only. Rendering uses textContent for untrusted student text.
+- Private teacher creation key and bearer tokens are sent in POST bodies, never share URLs. Tokens are hashed in SQLite. Browser tokens use sessionStorage and are lost if that storage/tab is discarded.
+- Room expiry is absolute 12 hours; access is blocked immediately after expiry, with periodic cleanup while the server runs. Exports remain under teacher control. No classroom IP log is created. Existing PHP counter is preserved independently.
+- The built-in server is intended for a trusted classroom LAN. Public deployments need HTTPS and suitable reverse-proxy/host operations, described in DEPLOYMENT.md.
+- No change to existing PK/PD equations, rate defaults, dose plans, AUC, target band, mass balance, original question bank or advanced mode.
 
+## Sources, illustration credits and licence
+- New classroom pedagogy is based on the existing receptor lesson and its IUPHAR pharmacodynamics reference. H1 antihistamine limitations retain the existing mechanistic reference (PubMed 23173575).
+- New receptor symbols/response meter are original HTML/CSS, CC0 1.0; no external image, font, QR library or script was added. Original SVG/third-party credits remain in the explorer.
+- New bilingual teaching text and classroom implementation authored for this release; the project LICENSE is retained unchanged.
 
-## v3.1.4 addendum — counter
-Passed (PHP 8.3.6 + Chromium): normal count and refresh, no increment on tab change, locked-down parent, open_basedir (and its storage_dir fix), static host, proxy Host rewrite, cross-site refusal, 40 concurrent views with no loss. All nine Node suites pass; test-counter.cjs now covers the three specific messages and their Thai text.
-Pending: your real host, retention pruning over 30 days, cron cleanup, manual screen-reader pass.
-
-## v3.1.5 addendum — count-only mode
-Passed (PHP 8.3.6 + Chromium): open_basedir-confined host with IP logging on (clear message), with `log_ip` false (count 1 then 2, no IP stored, notice swapped, data file not readable over HTTP), normal host with `log_ip` false still using the private folder. All nine suites pass.
-Pending: the real InfinityFree account (I could not open the live site), whether its Apache honours the `.htaccess` (the PHP guard protects the file regardless), manual screen-reader pass.
+## Source provenance
+GitHub `freeingtone/LADME-Route-Explorer`, main commit
+`9c6c970d1e0fdc157850cad8e9c2642c2e793f99`, version 3.1.5.
+Work was prepared as a manual-download release. No remote branch or live site was changed.

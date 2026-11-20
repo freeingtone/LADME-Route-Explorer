@@ -871,7 +871,7 @@ function tick(ts){
 }
 requestAnimationFrame(tick);
 // Diagnostic instrumentation; does not alter the pharmacokinetic equations.
-const APP_VERSION='3.1.5', BUILD_ID='20261110-count-only-mode', MODEL_VERSION='route-release-two-pool-profiles-v7';
+const APP_VERSION='3.2.0', BUILD_ID='20261120-live-classroom', MODEL_VERSION='route-release-two-pool-profiles-v7';
 const debugEvents=[];
 function debugSnapshot(){
   const p=medicines[selectedMedicine],s=data[Math.min(2400,Math.round(time*100))];
@@ -1202,9 +1202,9 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
-  "LADME Route Explorer · v3.1.5": "สำรวจเส้นทางยา LADME · v3.1.5",
+  "LADME Route Explorer · v3.2.0": "สำรวจเส้นทางยา LADME · v3.2.0",
   "Explorer": "สำรวจเส้นทางยา",
-  "PHARMACOLOGY · ORAL / SC / IV · v3.1.5": "เภสัชวิทยา · กิน / SC / IV · v3.1.5",
+  "PHARMACOLOGY · ORAL / SC / IV · v3.2.0": "เภสัชวิทยา · กิน / SC / IV · v3.2.0",
   "AN INTERACTIVE PHARMACOLOGY LESSON": "บทเรียนเภสัชวิทยาแบบโต้ตอบ",
   "How does a medicine travel through the body?": "ยาเดินทางผ่านร่างกายอย่างไร?",
   "What happens after you take a medicine? Watch it enter the blood, move into tissues, change in the liver, and leave the body. Explore each step at your own pace.": "หลังจากรับยาแล้วเกิดอะไรขึ้น? ดูยาเข้าสู่เลือด กระจายไปยังเนื้อเยื่อ เปลี่ยนแปลงที่ตับ และออกจากร่างกาย สำรวจแต่ละขั้นตามจังหวะของคุณ",
@@ -1643,7 +1643,7 @@ const THAI_TEXT = Object.freeze({
   "Kidneys · SVG Repo": "ไต · SVG Repo",
   "CC0 1.0 public-domain dedication": "CC0 1.0 อุทิศให้เป็นสาธารณสมบัติ",
   ". Images are embedded so this file works offline. Source links require internet access.": "ฝังภาพไว้ให้ทำงานออฟไลน์ได้ ลิงก์อ้างอิงต้องใช้อินเทอร์เน็ต",
-  "Version & diagnostics · v3.1.5": "รุ่นและการตรวจสอบ · v3.1.5",
+  "Version & diagnostics · v3.2.0": "รุ่นและการตรวจสอบ · v3.2.0",
   "Build:": "บิลด์:",
   "Model:": "แบบจำลอง:",
   "Known limitation:": "ข้อจำกัดที่ทราบ:",
@@ -1652,7 +1652,7 @@ const THAI_TEXT = Object.freeze({
   "Download debug report": "ดาวน์โหลดรายงานตรวจสอบ",
   "Clear event history": "ล้างประวัติเหตุการณ์",
   "Session-only event history; no automatic uploads or persistent storage.": "ประวัติเหตุการณ์อยู่เฉพาะระหว่างใช้งาน ไม่มีอัปโหลดอัตโนมัติหรือเก็บถาวร",
-  "Version 3.1.5 · Build 20261110-count-only-mode · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.1.5 · บิลด์ 20261110-count-only-mode · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
+  "Version 3.2.0 · Build 20261120-live-classroom · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.2.0 · บิลด์ 20261120-live-classroom · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
   "▶ Start simulation": "▶ เริ่มจำลอง",
   "↺ Reset": "↺ เริ่มใหม่",
   "Speed": "ความเร็ว",
@@ -2091,7 +2091,11 @@ const THAI_TEXT = Object.freeze({
   "This page counts page views only. It does not record IP addresses. Refreshing counts as another view; this is not a count of unique people.": "หน้านี้นับจำนวนการเปิดหน้าเท่านั้น และไม่บันทึกที่อยู่ IP การรีเฟรชนับเป็นการเปิดอีกครั้ง ไม่ใช่จำนวนผู้เข้าชมที่ไม่ซ้ำกัน",
   "Counter unavailable — this host does not run the PHP counter. The lesson still works.": "ตัวนับไม่พร้อมใช้งาน — โฮสต์นี้ไม่ได้เปิดใช้ตัวนับ PHP ยังใช้บทเรียนได้",
   "Counter unavailable — the server could not create its private log folder. The lesson still works.": "ตัวนับไม่พร้อมใช้งาน — เซิร์ฟเวอร์สร้างโฟลเดอร์บันทึกส่วนตัวไม่ได้ ยังใช้บทเรียนได้",
-  "Counter unavailable — the server rejected the request origin. The lesson still works.": "ตัวนับไม่พร้อมใช้งาน — เซิร์ฟเวอร์ปฏิเสธต้นทางของคำขอ ยังใช้บทเรียนได้"
+  "Counter unavailable — the server rejected the request origin. The lesson still works.": "ตัวนับไม่พร้อมใช้งาน — เซิร์ฟเวอร์ปฏิเสธต้นทางของคำขอ ยังใช้บทเรียนได้",
+  "Learn together in class": "เรียนรู้ร่วมกันในชั้นเรียน",
+  "Your teacher can open a live room. Join on your phone, make predictions, then compare explanations together.": "ครูเปิดห้องสดได้ ใช้โทรศัพท์เข้าร่วม คาดการณ์ แล้วเปรียบเทียบคำอธิบายร่วมกัน",
+  "Open live classroom ↗": "เปิดห้องเรียนสด ↗",
+  "Opens separately so your current explorer stays here. Live sessions need the included classroom server.": "เปิดแยกจากตัวสำรวจปัจจุบัน ห้องเรียนสดต้องใช้เซิร์ฟเวอร์ห้องเรียนที่ให้มา"
 });
 
 // Translate presentation nodes only. Keep controls, answers, identifiers and model data intact.

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>LADME · Live classroom · v3.2.0</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:#183e36;background:#f4f6f2;line-height:1.65;font-size:17px;--green:#075e50;--gold:#e6b955;--purple:#70448a;--border:#c4d5cb}*{box-sizing:border-box}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#113d34;color:#fff;padding:18px max(18px,calc((100vw - 1160px)/2))}header a{color:#fff;text-decoration:none}.brand{font-size:21px;font-weight:750}.brand span{font-weight:400;margin-left:8px}.languages{display:flex;gap:6px}.languages button{min-width:72px}.languages [aria-pressed=true]{background:var(--gold);color:#233e35;text-decoration:underline;text-underline-offset:4px}main{max-width:1160px;margin:auto;padding:26px 18px 50px}h1,h2,h3,p{margin:0 0 16px}h1{font-size:clamp(27px,4.5vw,46px);line-height:1.2;letter-spacing:-.025em;max-width:850px}h2{font-size:24px;line-height:1.35}h3{font-size:19px}p:last-child{margin-bottom:0}.intro{max-width:750px;font-size:20px}.eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;color:#526c5f;text-transform:uppercase}.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;margin:18px 0;min-width:0;box-shadow:0 3px 10px #173e3506}.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.entry-grid .card{margin-bottom:0}.muted{color:#4a645b;font-size:15px}.note{background:#f7f0dc;border-left:4px solid #a47b24;padding:12px 16px;border-radius:4px}.prompt{font-size:21px}.status{min-height:1.7em;margin:12px 0;color:#254b40}.status.error{background:#fae9e5;border-left:4px solid #a94435;padding:12px}button,input,textarea,select{font:inherit;max-width:100%}button{min-height:46px;padding:10px 16px;border:1px solid #718b7f;background:#fff;color:#173e35;border-radius:9px;cursor:pointer;font-weight:650;white-space:normal;line-height:1.4}button:hover{background:#edf4ee}button.primary{background:var(--green);border-color:var(--green);color:white}button.primary:hover{background:#034b40}button.danger{color:#8d302a;border-color:#ae635a}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #966419;outline-offset:3px}label,legend{display:block;font-weight:650;margin:12px 0 7px}input:not([type=radio]):not([type=range]),textarea,select{width:100%;border:1px solid #718b7f;border-radius:8px;padding:10px 12px;min-height:46px;background:white;color:#183e36}input[type=range]{width:100%;min-height:44px;accent-color:var(--purple)}input[type=radio]{width:22px;height:22px;flex:0 0 22px;accent-color:var(--green)}#clCode{font-size:27px;letter-spacing:.18em;text-transform:uppercase}form button{margin-top:12px}fieldset{padding:0;border:0;min-width:0;margin:0 0 22px}.choice{display:flex;align-items:center;gap:12px;border:1px solid #8ca296;border-radius:10px;padding:12px;min-height:48px;cursor:pointer;font-weight:500}.choice:has(:checked){outline:2px solid var(--green);background:#eff7f1}summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}details{margin:8px 0}.setup{margin-top:26px}code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#e5ebe5;padding:12px;border-radius:8px;font-size:14px}.room-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.room-top h1{font-size:23px}.room-top h1 span{display:block}#clRoomCode{font-size:42px;letter-spacing:.15em;line-height:1.2;color:#805d11}.share{flex-basis:100%;min-width:0}.share>div{display:flex;gap:8px}.share input{min-width:0}.share button{flex:0 0 auto}.lesson-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:22px}.lesson-layout .card{margin-top:0}.teacher-actions>button{display:block;width:100%;margin:12px 0}.teacher-actions{position:sticky;top:12px}.receptors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-width:600px;margin:16px 0}.receptor{display:flex;justify-content:center;align-items:center;aspect-ratio:1;max-height:42px;border:2px solid #45344f;border-radius:50%;color:#35233f;font-weight:700;background:white}.receptor.a{background:#e4f1ec}.receptor.b{background:#f6e4de;border-radius:2px}.response{font-size:22px;font-weight:750;color:#59316f}.response-track{position:relative;background:#e9e1ed;height:18px;border:1px solid #45344f;border-radius:4px;margin:12px 0}.response-track>div{height:100%;background:var(--purple)}#clCeilingMarker{position:absolute;left:40%;top:-5px;height:26px;border-left:3px dashed #25212b}.bar-row{margin:18px 0}.bar-row p{margin-bottom:6px}.bar-row progress{display:block;width:100%;height:18px;accent-color:var(--green)}.reason-item{padding:12px 0;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.reason-item p{white-space:pre-wrap;margin:4px 0}.reason-item small{font-weight:700}.demo output{float:right;font-weight:500}footer{border-top:1px solid var(--border);margin-top:24px;padding-top:20px;font-size:14px;overflow-wrap:anywhere}footer a{color:#075e50}.entry p,.card p{overflow-wrap:anywhere}[hidden]{display:none!important}html[lang=th]{font-family:Tahoma,"Noto Sans Thai",system-ui,sans-serif;line-height:1.8}html[lang=th] h1{line-height:1.5;letter-spacing:0}@media(max-width:760px){.entry-grid,.lesson-layout{grid-template-columns:1fr;gap:0}.teacher-actions{position:static}.card{padding:18px}.share>div{flex-wrap:wrap}.share button{width:100%}main{padding:22px 12px}.receptors{gap:4px}.prompt{font-size:19px}header{padding:16px 12px}.room-top #clLeave{font-size:15px}h2{font-size:22px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media print{header,.entry,.status,.teacher-actions,.share,#clAnswerForm,.languages,#clLeave{display:none!important}.lesson-layout{display:block}.card{box-shadow:none;break-inside:avoid}body{background:#fff}.receptors{max-width:400px}}
+.share #clLanSetup{display:block;margin:12px 0 22px}.share #clLanSetup input{max-width:500px}.share #clLanSetup button{margin-top:10px}
+</style>
+</head>
+<body>
+<header><a href="index.html" target="_blank" rel="noopener" class="brand">◉ LADME <span data-cl="classroom">Live classroom</span></a><div class="languages" role="group" aria-label="Language / ภาษา"><button id="clEnglish" lang="en" aria-pressed="true">English</button><button id="clThai" lang="th" aria-pressed="false">ไทย</button></div></header>
+<main>
+<section id="clEntry" class="entry">
+<p class="eyebrow" data-cl="eyebrow">LEARN TOGETHER · RECEPTORS</p>
+<h1 data-cl="hook">Can fitting and acting be different?</h1>
+<p class="intro" data-cl="intro">Predict on your phone. Discuss with the people beside you. Your teacher reveals the result, then you explain why.</p>
+<div class="entry-grid">
+<article class="card"><h2 data-cl="joinTitle">Join the class</h2><form id="clJoinForm"><label for="clCode" data-cl="roomCode">Room code</label><input id="clCode" name="code" type="text" maxlength="6" minlength="6" pattern="[A-HJ-NP-Za-hj-np-z2-9]{6}" autocapitalize="characters" autocomplete="off" spellcheck="false" required aria-describedby="clCodeHelp"><p id="clCodeHelp" class="muted" data-cl="codeHelp">Enter the six-character code on your teacher’s screen. No name or account needed.</p><button class="primary" type="submit" data-cl="join">Join session</button></form></article>
+<article class="card"><h2 data-cl="teacherTitle">Teaching this lesson?</h2><p data-cl="teacherIntro">Open a room, share the code, and guide one question at a time.</p><details><summary data-cl="teacherOpen">Teacher controls</summary><form id="clCreateForm"><label for="clKey" data-cl="teacherKey">Teacher creation key</label><input id="clKey" type="password" minlength="12" autocomplete="off" required><p class="muted" data-cl="keyHelp">Use the private key shown when you start the classroom server. Share only the room code with students.</p><button class="primary" type="submit" data-cl="create">Create a room</button></form></details></article>
+</div>
+<details class="setup"><summary data-cl="setupTitle">Teacher setup · classroom Wi-Fi</summary><p data-cl="setupText">Run the included server on a computer connected to the classroom Wi-Fi, then open this page through that computer’s address. All devices need to reach the same server.</p><code>python3 classroom_server.py --host 0.0.0.0 --port 8080</code><p data-cl="staticNote">GitHub Pages hosts the independent explorer. Live rooms need the included server; this page will tell you if it cannot connect.</p></details>
+</section>
+<p id="clStatus" class="status" role="status" aria-live="polite"></p>
+<section id="clRoom" hidden aria-labelledby="clRoomHeading">
+<div class="room-top card"><div><p id="clRole" class="eyebrow"></p><h1 id="clRoomHeading"><span data-cl="roomCode">Room code</span> <span id="clRoomCode"></span></h1><p id="clJoined" class="muted"></p></div><button id="clLeave" data-cl="leave">Leave this device</button>
+<div id="clShare" class="share" hidden><div id="clLanSetup" hidden><label for="clStudentAddress" data-cl="studentAddress">Computer’s classroom Wi-Fi address</label><input id="clStudentAddress" type="url" placeholder="http://192.168.1.10:8080"><button id="clSetAddress" data-cl="setAddress">Use this address for students</button><p class="note" data-cl="localhostHint">A localhost link opens each student’s own phone, not your computer. Enter this computer’s Wi-Fi address before sharing the link. The room code is the same.</p></div><label for="clJoinUrl" data-cl="shareLabel">Student link · share or project this with the code</label><div><input id="clJoinUrl" readonly type="text"><button id="clCopy" data-cl="copy">Copy link</button></div></div></div>
+<div class="lesson-layout"><div>
+<article id="clLobby" class="card"><p class="eyebrow" data-cl="beforeTerms">BEFORE THE TERMS</p><h2 data-cl="lobbyHook">Two molecules fit the same receptor. Must they do the same thing?</h2><p data-cl="lobbyText">Talk with someone beside you. A receptor is a protein that receives signals. Imagine a key that fits a lock: fitting is only the first part. Can it turn?</p><p class="note" data-cl="analogyLimit">Real receptors are not rigid locks: they change shape. Not every medicine acts through a receptor.</p><p id="clWait" data-cl="waiting">Waiting for your teacher to start the first prediction.</p></article>
+<article id="clQuestionCard" class="card" hidden><p id="clProgress" class="eyebrow"></p><h2 id="clQuestionTitle" tabindex="-1"></h2><p id="clPrompt" class="prompt"></p>
+<form id="clAnswerForm"><fieldset id="clChoiceGroup"><legend data-cl="predict">What do you expect?</legend><div id="clChoices"></div></fieldset><label id="clReasonLabel" for="clReason" data-cl="reason">Why do you think so? (optional)</label><textarea id="clReason" maxlength="500" rows="3" placeholder=""></textarea><p class="muted" data-cl="reasonHelp">Use your own words. Do not include names or personal information. Up to 500 characters.</p><button id="clSubmit" class="primary" type="submit" data-cl="save">Save my prediction</button><p id="clAnswerStatus" role="status" aria-live="polite"></p></form>
+<div id="clReveal" hidden><h3 data-cl="notice">Notice what happened</h3><p id="clRevealText"></p><p id="clPersonalFeedback" class="note" role="status"></p><h3 data-cl="discuss">Discuss, then explain</h3><p id="clDiscussion"></p></div>
+</article>
+<article id="clDemo" class="card demo" hidden><h2 data-cl="bindingTitle">Binding ≠ activation</h2><p class="muted" data-cl="invented">Invented teaching units. This is an equilibrium model, not a dosing guide.</p><p id="clDemoType"></p><p id="clConcentrations"></p><div id="clIcons" class="receptors" aria-hidden="true"></div><p data-cl="iconKey">A = agonist-bound · B = antagonist-bound · ○ free. Icons are rounded; percentages below are calculated.</p><p id="clOccupancy"></p><p id="clResponse" class="response" role="status"></p><div class="response-track" aria-hidden="true"><div id="clResponseFill"></div><span id="clCeilingMarker" hidden></span></div><p id="clCeilingText" hidden data-cl="ceiling">Partial agonist ceiling: 40%</p><div id="clDemoControls" hidden><h3 data-cl="sharedControls">Shared demonstration · teacher controls</h3><label for="clType" data-cl="type">Agonist type</label><select id="clType"><option value="full" data-cl="full">Full agonist</option><option value="partial" data-cl="partial">Partial agonist</option></select><label for="clA"><span data-cl="agonist">Agonist concentration</span> <output id="clAOut"></output></label><input id="clA" type="range" min="0" max="1000" value="50"><label for="clB"><span data-cl="antagonist">Antagonist concentration</span> <output id="clBOut"></output></label><input id="clB" type="range" min="0" max="500" value="0"><p class="muted" data-cl="liveSliders">Changes appear on students’ phones after the next update. Concentration means amount in a given volume.</p></div></article>
+</div><aside>
+<article id="clTeacherActions" class="card teacher-actions" hidden><h2 data-cl="guide">Guide the class</h2><p data-cl="guideText">Invite discussion before collecting predictions. Reveal when the class is ready, then ask students to explain the result.</p><button id="clStart" class="primary" data-cl="start">Start first prediction</button><button id="clRevealButton" class="primary" hidden data-cl="reveal">Close answers & reveal</button><button id="clNext" class="primary" hidden data-cl="next">Next prediction</button><button id="clClose" data-cl="end">End session</button><button id="clExport" data-cl="export">Download class summary</button><details><summary data-cl="manage">Room management</summary><button id="clDelete" class="danger" data-cl="delete">Delete room & answers</button><p class="muted" data-cl="expiry">Rooms expire after 12 hours. Leave this teacher tab open; reloading the same tab restores control.</p></details></article>
+<article id="clResults" class="card" hidden><h2 data-cl="classThinking">Class predictions</h2><p id="clReceived" role="status" aria-live="polite"></p><div id="clBars"></div><details id="clReasons" hidden><summary data-cl="reasons">Show class explanations (teacher only)</summary><p class="muted" data-cl="projector">Review before projecting: student text has not been moderated.</p><div id="clReasonList"></div></details></article>
+<article id="clClosed" class="card" hidden><h2 data-cl="ended">Session ended</h2><p data-cl="endedText">Take a moment to explain the difference between fitting and activating to someone beside you. Your teacher can download the class summary.</p></article>
+</aside></div>
+</section>
+<footer><details><summary data-cl="teacherNotes">Teacher notes · 30-minute lesson</summary><p data-cl="outline">0–3 min: opening discussion. 3–8: full agonist. 8–13: partial agonist. 13–17: antagonist alone. 17–24: competition and increasing agonist. 24–30: explanation and reflection.</p><p data-cl="roles">Students may answer individually or share a device in pairs. Rotate who predicts and who explains. Each device has one numbered identity; there are no scores, timers or rankings.</p><p data-cl="misconceptions">Listen for: binding means activation; an antagonist always causes an opposite response; more partial agonist can reach the full maximum; more drug always means more benefit.</p><p data-cl="limits">This model assumes one binding site, reversible competition, no baseline activity and response proportional to agonist binding. Noncompetitive antagonism, inverse agonism, desensitisation, spare receptors and agonist mixtures are not modelled.</p><p><a href="https://pharmacologyeducation.org/pharmacodynamics/" target="_blank" rel="noopener">IUPHAR · Pharmacodynamics</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23173575/" target="_blank" rel="noopener">H1 antihistamine mechanisms</a></p></details><p data-cl="privacy">No student names or accounts. Your numbered answers and optional explanations are sent to your teacher’s classroom server. Other students see totals after reveal, not your written answer. Rooms expire after 12 hours; the teacher may download a summary.</p><p class="muted">v3.2.0 · 20261120-live-classroom · <span data-cl="credits">Original receptor symbols and response meter: CC0. No external fonts or scripts.</span></p></footer>
+</main>
+<script>
+'use strict';
+// Same equilibrium receptor model as the independent explorer, in invented units.
+function classroomReceptorState(a, b, type) {
+  const denominator = 1 + a / 50 + b / 50;
+  return {agonist: (a / 50) / denominator, antagonist: (b / 50) / denominator,
+    free: 1 / denominator, response: 100 * (type === 'partial' ? .4 : 1) * (a / 50) / denominator};
+}
+const CLASSROOM_THAI = {
+  classroom:'ห้องเรียนสด',eyebrow:'เรียนรู้ร่วมกัน · ตัวรับ',hook:'จับได้กับออกฤทธิ์ได้ ต่างกันหรือไม่?',
+  intro:'คาดการณ์บนโทรศัพท์ คุยกับเพื่อนข้าง ๆ ครูแสดงผล แล้วช่วยกันอธิบายเหตุผล',
+  joinTitle:'เข้าร่วมชั้นเรียน',roomCode:'รหัสห้อง',codeHelp:'ใส่รหัสหกตัวจากหน้าจอครู ไม่ต้องใช้ชื่อหรือบัญชี',join:'เข้าร่วม',
+  teacherTitle:'คุณเป็นผู้สอนใช่ไหม?',teacherIntro:'เปิดห้อง แชร์รหัส แล้วนำเรียนทีละคำถาม',teacherOpen:'ส่วนควบคุมสำหรับครู',teacherKey:'กุญแจสร้างห้องของครู',
+  keyHelp:'ใช้กุญแจส่วนตัวที่แสดงเมื่อเริ่มเซิร์ฟเวอร์ห้องเรียน แชร์ให้นักเรียนเฉพาะรหัสห้อง',create:'สร้างห้อง',
+  setupTitle:'ตั้งค่าสำหรับครู · Wi-Fi ในห้องเรียน',setupText:'เปิดเซิร์ฟเวอร์ที่ให้มาบนคอมพิวเตอร์ที่ต่อ Wi-Fi ห้องเรียน แล้วเปิดหน้านี้ผ่านที่อยู่ของคอมพิวเตอร์นั้น ทุกอุปกรณ์ต้องเชื่อมถึงเซิร์ฟเวอร์เดียวกัน',
+  staticNote:'GitHub Pages ใช้เปิดตัวสำรวจแบบอิสระ ห้องเรียนสดต้องใช้เซิร์ฟเวอร์ที่ให้มา หน้านี้จะแจ้งเมื่อเชื่อมต่อไม่ได้',
+  leave:'ออกจากอุปกรณ์นี้',shareLabel:'ลิงก์สำหรับนักเรียน · แชร์หรือฉายพร้อมรหัส',copy:'คัดลอกลิงก์',beforeTerms:'เริ่มจากความหมายก่อนคำศัพท์',
+  lobbyHook:'โมเลกุลสองชนิดจับตัวรับเดียวกัน ต้องให้ผลเหมือนกันหรือไม่?',
+  lobbyText:'คุยกับเพื่อนข้าง ๆ ตัวรับคือโปรตีนที่รับสัญญาณ ลองนึกถึงกุญแจที่เข้ากับแม่กุญแจ ใส่ได้เป็นเพียงจุดเริ่มต้น มันหมุนได้หรือไม่?',
+  analogyLimit:'ตัวรับจริงไม่ใช่แม่กุญแจแข็ง ๆ ตัวรับเปลี่ยนรูปร่างได้ ยาทุกชนิดไม่ได้ออกฤทธิ์ผ่านตัวรับ',waiting:'รอครูเริ่มคำถามแรก',
+  predict:'คาดว่าจะเกิดอะไรขึ้น?',reason:'ทำไมจึงคิดเช่นนั้น? (ไม่บังคับ)',reasonHelp:'ใช้คำของคุณเอง ไม่ใส่ชื่อหรือข้อมูลส่วนตัว ไม่เกิน 500 ตัวอักษร',save:'เก็บคำคาดการณ์',
+  notice:'สังเกตสิ่งที่เกิดขึ้น',discuss:'คุย แล้วอธิบาย',bindingTitle:'การจับ ≠ การกระตุ้น',invented:'หน่วยสมมติเพื่อการเรียนรู้ เป็นแบบจำลองสมดุล ไม่ใช่คำแนะนำขนาดยา',
+  iconKey:'A = agonist จับ · B = antagonist จับ · ○ ว่าง ภาพปัดจำนวนเป็นเต็ม ร้อยละด้านล่างคำนวณจริง',ceiling:'เพดานผล partial agonist: 40%',
+  sharedControls:'การสาธิตร่วมกัน · ครูเป็นผู้ควบคุม',type:'ชนิด agonist',full:'Agonist เต็มที่',partial:'Agonist บางส่วน',agonist:'ความเข้มข้น agonist',antagonist:'ความเข้มข้น antagonist',
+  liveSliders:'ค่าที่เปลี่ยนจะแสดงในโทรศัพท์นักเรียนเมื่ออัปเดตครั้งถัดไป ความเข้มข้นคือปริมาณสารในปริมาตรหนึ่ง',
+  guide:'นำชั้นเรียน',guideText:'ชวนคุยก่อนคาดการณ์ แสดงผลเมื่อชั้นเรียนพร้อม แล้วให้นักเรียนอธิบายเหตุผล',start:'เริ่มคำคาดการณ์แรก',reveal:'ปิดรับคำตอบและแสดงผล',next:'คำคาดการณ์ถัดไป',
+  end:'จบชั้นเรียน',export:'ดาวน์โหลดสรุปชั้นเรียน',manage:'จัดการห้อง',delete:'ลบห้องและคำตอบ',expiry:'ห้องหมดอายุใน 12 ชั่วโมง เปิดแท็บครูนี้ไว้ การโหลดแท็บเดิมใหม่จะคืนสิทธิ์ควบคุม',
+  classThinking:'คำคาดการณ์ของชั้นเรียน',reasons:'ดูคำอธิบายของชั้นเรียน (เฉพาะครู)',projector:'อ่านก่อนฉายขึ้นจอ: ข้อความนักเรียนยังไม่ผ่านการกลั่นกรอง',
+  ended:'จบชั้นเรียนแล้ว',endedText:'ลองอธิบายให้เพื่อนข้าง ๆ ฟังว่าการจับกับการกระตุ้นต่างกันอย่างไร ครูดาวน์โหลดสรุปชั้นเรียนได้',
+  teacherNotes:'บันทึกครู · บทเรียน 30 นาที',outline:'0–3 นาที: คำถามเปิดเรื่อง 3–8: full agonist 8–13: partial agonist 13–17: antagonist อย่างเดียว 17–24: แข่งขันและเพิ่ม agonist 24–30: อธิบายและสะท้อนความคิด',
+  roles:'ตอบคนเดียวหรือใช้หนึ่งเครื่องต่อคู่ก็ได้ สลับคนคาดการณ์และคนอธิบาย แต่ละเครื่องมีหมายเลขเดียว ไม่มีคะแนน ตัวจับเวลา หรืออันดับ',
+  misconceptions:'ฟังหาความเข้าใจผิด: จับได้แปลว่ากระตุ้นได้; antagonist ต้องให้ผลตรงข้าม; เพิ่ม partial agonist แล้วถึงผลสูงสุดแบบเต็มที่ได้; ยามากขึ้นแปลว่ามีประโยชน์มากขึ้นเสมอ',
+  limits:'สมมติตำแหน่งจับชนิดเดียว แข่งขันแบบย้อนกลับได้ ไม่มีการทำงานพื้นฐาน และผลแปรตามการจับของ agonist ไม่จำลองการต้านแบบไม่แข่งขัน inverse agonism การลดความไว ตัวรับสำรอง หรือส่วนผสม agonist',
+  privacy:'ไม่ใช้ชื่อหรือบัญชีนักเรียน คำตอบพร้อมหมายเลขและคำอธิบายที่เลือกส่งจะไปยังเซิร์ฟเวอร์ห้องเรียนของครู เพื่อนเห็นยอดรวมหลังแสดงผล แต่ไม่เห็นคำอธิบายของคุณ ห้องหมดอายุใน 12 ชั่วโมง ครูดาวน์โหลดสรุปเก็บไว้ได้',
+  studentAddress:'ที่อยู่ Wi-Fi ของคอมพิวเตอร์ในห้องเรียน',setAddress:'ใช้ที่อยู่นี้สำหรับนักเรียน',localhostHint:'ลิงก์ localhost จะเปิดโทรศัพท์ของนักเรียนเอง ไม่ใช่คอมพิวเตอร์ครู ใส่ที่อยู่ Wi-Fi ของคอมพิวเตอร์เครื่องนี้ก่อนแชร์ลิงก์ รหัสห้องยังเหมือนเดิม',
+  credits:'สัญลักษณ์ตัวรับและแถบตอบสนองต้นฉบับ: CC0 ไม่ใช้ฟอนต์หรือสคริปต์ภายนอก'
+};
+const CLASSROOM_ERRORS = {
+  teacher_key_required:['The teacher creation key does not match. Use the private key from the server console.','กุญแจสร้างห้องไม่ตรง ใช้กุญแจส่วนตัวจากหน้าต่างเซิร์ฟเวอร์'],
+  room_missing:['This room is missing or has expired. Ask your teacher for the current code.','ไม่พบห้องหรือห้องหมดอายุ ขอรหัสปัจจุบันจากครู'],
+  unauthorized:['This device no longer has access. Rejoin with the room code.','อุปกรณ์นี้ไม่มีสิทธิ์แล้ว เข้าร่วมใหม่ด้วยรหัสห้อง'],
+  room_closed:['This session has ended. Ask your teacher for a new room.','ชั้นเรียนนี้จบแล้ว ขอห้องใหม่จากครู'],
+  room_full:['This room has reached 120 devices. Share a device or ask for another room.','ห้องครบ 120 เครื่องแล้ว ใช้เครื่องร่วมกันหรือขอห้องใหม่'],
+  stale_state:['The room changed in another teacher tab. Review the updated screen and try again.','ห้องเปลี่ยนจากแท็บครูอื่นแล้ว ตรวจหน้าจอใหม่แล้วลองอีกครั้ง'],
+  stale_round:['The class moved to another question. Answer the current question.','ชั้นเรียนไปคำถามอื่นแล้ว ตอบคำถามปัจจุบัน'],
+  answers_closed:['Answers are closed for this question. Look at the revealed explanation.','ปิดรับคำตอบข้อนี้แล้ว ดูคำอธิบายที่แสดง'],
+  wrong_phase:['This action is no longer available. Review the current lesson step.','ทำรายการนี้ไม่ได้ในขั้นตอนปัจจุบัน ตรวจขั้นตอนบทเรียน'],
+  try_later:['Too many joins at once. Wait a moment and try again.','มีการเข้าร่วมพร้อมกันมาก รอสักครู่แล้วลองใหม่'],
+  room_limit:['The server has 30 active rooms. Close and delete an unused room first.','เซิร์ฟเวอร์มี 30 ห้องแล้ว ปิดและลบห้องที่ไม่ใช้ก่อน'],
+  reason_required:['Write a short explanation before saving.','เขียนคำอธิบายสั้น ๆ ก่อนบันทึก'],
+  invalid_request:['Check the room code and your answer, then try again.','ตรวจรหัสห้องและคำตอบ แล้วลองใหม่'],
+  connection:['Cannot reach the classroom server. Keep this page open; it will retry. For a new room, open this page through the running classroom server.','เชื่อมต่อเซิร์ฟเวอร์ห้องเรียนไม่ได้ เปิดหน้านี้ไว้ ระบบจะลองใหม่ หากสร้างห้อง ให้เปิดหน้านี้ผ่านเซิร์ฟเวอร์ที่กำลังทำงาน']
+};
+
+if (typeof document !== 'undefined') (() => {
+  const el = id => document.getElementById(id);
+  let language = 'en', session = null, state = null, pollTimer = null, requestBusy = false;
+  let renderKey = '', reasonSignature = '', lastExperiment = '', demoTimer = null, demoDesired = null, demoSending = false;
+  let networkOkay = true, stopped = false, lastStatus = null, generation = 0;
+  const english = new Map(Array.from(document.querySelectorAll('[data-cl]'), node => [node, node.textContent]));
+  const say = (en, th) => language === 'th' ? th : en;
+  const local = value => value?.[language] || value?.en || '';
+  const storeKey = 'ladme-live-room-v1';
+  function remember(value) {
+    try { if (value) sessionStorage.setItem(storeKey, JSON.stringify(value)); else sessionStorage.removeItem(storeKey); } catch (_) { /* Session still works without storage. */ }
+  }
+  function status(en, th, error = false) {
+    lastStatus = [en, th, error]; el('clStatus').textContent = say(en, th);
+    el('clStatus').classList.toggle('error', error);
+  }
+  function errorStatus(error) {
+    const text = CLASSROOM_ERRORS[error.code] || CLASSROOM_ERRORS.connection;
+    status(text[0], text[1], true);
+  }
+  async function api(action, body) {
+    const abort = new AbortController(), timeout = setTimeout(() => abort.abort(), 8000);
+    try {
+      const response = await fetch('api/classroom/' + action, {
+        method: 'POST', cache: 'no-store', credentials: 'omit',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: abort.signal
+      });
+      const result = await response.json();
+      if (!response.ok) { const error = new Error(result.error); error.code = result.error; throw error; }
+      return result;
+    } finally { clearTimeout(timeout); }
+  }
+  function credentials(extra = {}) { return {code: session.code, token: session.token, ...extra}; }
+  function buttonDisabled(busy) {
+    for (const id of ['clStart', 'clRevealButton', 'clNext', 'clClose', 'clDelete']) el(id).disabled = busy;
+  }
+  function accept(next) {
+    if (!session || next.code !== session.code || (state && next.revision < state.revision)) return;
+    if (next.phase !== 'revealed') { demoDesired = null; clearTimeout(demoTimer); }
+    state = next; render();
+  }
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    if (session && !stopped) pollTimer = setTimeout(poll, document.hidden ? 5000 : 1500);
+  }
+  async function poll() {
+    if (!session || stopped) return;
+    const currentGeneration = generation;
+    try {
+      const result = await api('state', credentials());
+      if (currentGeneration !== generation) return;
+      accept(result);
+      if (!networkOkay) status('Connected again. Your saved response is still here.', 'เชื่อมต่ออีกครั้งแล้ว คำตอบที่บันทึกยังอยู่');
+      networkOkay = true;
+    } catch (error) {
+      if (currentGeneration !== generation) return;
+      networkOkay = false; errorStatus(error);
+      if (['room_missing', 'unauthorized'].includes(error.code)) { stopped = true; remember(null); }
+    } finally { if (currentGeneration === generation) schedulePoll(); }
+  }
+  function startSession(result, label) {
+    generation++; session = {code: result.code, token: result.token, role: result.role, label: label || result.label};
+    state = null; renderKey = ''; stopped = false; networkOkay = true; remember(session);
+    el('clKey').value = '';
+    accept(result); schedulePoll();
+    status('Connected. Follow the question on this screen.', 'เชื่อมต่อแล้ว ติดตามคำถามบนหน้าจอนี้');
+    el('clRoomHeading').tabIndex = -1; el('clRoomHeading').focus();
+  }
+  function participantText() {
+    return state.role === 'teacher' ? say('TEACHER · PROJECT THIS ROOM CODE', 'ครู · ฉายรหัสห้องนี้') : say('LEARNER ', 'ผู้เรียน ') + (session.label || '');
+  }
+  function renderQuestion(force) {
+    const q = state.question, open = state.phase === 'question', teacher = state.role === 'teacher';
+    el('clLobby').hidden = state.step >= 0;
+    el('clQuestionCard').hidden = !q;
+    if (!q) return;
+    el('clProgress').textContent = say('Round ', 'รอบ ') + (state.step + 1) + ' / ' + state.totalSteps;
+    el('clQuestionTitle').textContent = local(q.title); el('clPrompt').textContent = local(q.prompt);
+    if (force) {
+      const fragment = document.createDocumentFragment();
+      q.choices.forEach((choice, i) => {
+        const label = document.createElement('label'); label.className = 'choice';
+        const input = document.createElement('input'); input.type = 'radio'; input.name = 'class-prediction'; input.value = String(i);
+        input.checked = state.mine?.choice === i;
+        const text = document.createElement('span'); text.textContent = local(choice);
+        label.append(input, text); fragment.append(label);
+      });
+      el('clChoices').replaceChildren(fragment);
+      el('clReason').value = state.mine?.reason || '';
+    } else {
+      Array.from(el('clChoices').querySelectorAll('span')).forEach((span, i) => span.textContent = local(q.choices[i]));
+    }
+    el('clChoiceGroup').hidden = q.choices.length === 0;
+    el('clReason').required = q.choices.length === 0;
+    el('clReasonLabel').textContent = q.choices.length ? say('Why do you think so? (optional)', 'ทำไมจึงคิดเช่นนั้น? (ไม่บังคับ)') : say('Explain in your own words', 'อธิบายด้วยคำของคุณเอง');
+    el('clSubmit').textContent = q.choices.length ? say('Save my prediction', 'เก็บคำคาดการณ์') : say('Save my explanation', 'เก็บคำอธิบาย');
+    el('clAnswerForm').hidden = teacher || !open;
+    el('clReveal').hidden = !q.reveal;
+    el('clRevealText').textContent = local(q.reveal); el('clDiscussion').textContent = local(q.discussion);
+    const feedback = local(state.mine?.feedback);
+    if (el('clPersonalFeedback').textContent !== feedback) el('clPersonalFeedback').textContent = feedback;
+    el('clPersonalFeedback').hidden = !state.mine?.feedback;
+    const acknowledgement = state.mine ? say('Saved. You can revise it until your teacher reveals the result.', 'บันทึกแล้ว แก้ไขได้จนกว่าครูจะแสดงผล') : '';
+    if (el('clAnswerStatus').textContent !== acknowledgement) el('clAnswerStatus').textContent = acknowledgement;
+  }
+  function renderResults() {
+    const q = state.question, visible = q && Array.isArray(state.counts);
+    el('clResults').hidden = !visible;
+    if (!visible) return;
+    const received = say('Responses: ', 'คำตอบ: ') + state.received + ' / ' + state.joined;
+    if (el('clReceived').textContent !== received) el('clReceived').textContent = received;
+    const signature = language + ':' + JSON.stringify([state.counts, q.id, state.received]);
+    if (el('clBars').dataset.signature !== signature) {
+      el('clBars').dataset.signature = signature;
+      el('clBars').replaceChildren(...q.choices.map((choice, i) => {
+        const row = document.createElement('div'); row.className = 'bar-row';
+        const label = document.createElement('p'); label.textContent = local(choice) + ' — ' + state.counts[i];
+        const bar = document.createElement('progress'); bar.max = Math.max(1, state.received); bar.value = state.counts[i];
+        bar.setAttribute('aria-label', label.textContent); row.append(label, bar); return row;
+      }));
+    }
+    el('clReasons').hidden = state.role !== 'teacher';
+    const reasons = state.explanations || [], nextSignature = language + JSON.stringify(reasons);
+    if (reasonSignature !== nextSignature) {
+      reasonSignature = nextSignature;
+      el('clReasonList').replaceChildren(...reasons.map(item => {
+        const row = document.createElement('div'); row.className = 'reason-item';
+        const label = document.createElement('small'); label.textContent = say('Learner ', 'ผู้เรียน ') + item.label;
+        const text = document.createElement('p'); text.textContent = item.reason;
+        row.append(label, text); return row;
+      }));
+    }
+  }
+  function renderDemo(experiment, force = false) {
+    el('clDemo').hidden = !experiment;
+    if (!experiment) return;
+    const signature = language + JSON.stringify(experiment);
+    if (!force && lastExperiment === signature) return;
+    lastExperiment = signature;
+    el('clDemoType').textContent = experiment.type === 'partial' ? say('Current agonist: partial agonist', 'Agonist ปัจจุบัน: กระตุ้นบางส่วน') : say('Current agonist: full agonist', 'Agonist ปัจจุบัน: กระตุ้นเต็มที่');
+    el('clConcentrations').textContent = say('Agonist ', 'Agonist ') + experiment.a + say(' units · antagonist ', ' หน่วย · antagonist ') + experiment.b + say(' units', ' หน่วย');
+    const s = classroomReceptorState(experiment.a, experiment.b, experiment.type);
+    const nA = Math.round(s.agonist * 20), nB = Math.min(20 - nA, Math.round(s.antagonist * 20));
+    el('clIcons').replaceChildren(...Array.from({length: 20}, (_, i) => {
+      const item = document.createElement('span'); const type = i < nA ? 'a' : i < nA + nB ? 'b' : '';
+      item.className = 'receptor ' + type; item.textContent = type ? type.toUpperCase() : '○'; return item;
+    }));
+    el('clOccupancy').textContent = say('Agonist-bound ', 'Agonist จับ ') + (s.agonist * 100).toFixed(1) + '% · ' + say('antagonist-bound ', 'antagonist จับ ') + (s.antagonist * 100).toFixed(1) + '% · ' + say('free ', 'ว่าง ') + (s.free * 100).toFixed(1) + '%';
+    el('clResponse').textContent = say('Response: ', 'การตอบสนอง: ') + s.response.toFixed(1) + say('% of the full system maximum', '% ของผลสูงสุดของระบบ');
+    el('clResponseFill').style.width = s.response + '%';
+    el('clCeilingText').hidden = el('clCeilingMarker').hidden = experiment.type !== 'partial';
+    el('clDemoControls').hidden = state.role !== 'teacher' || state.phase !== 'revealed';
+    el('clType').value = experiment.type; el('clA').value = experiment.a; el('clB').value = experiment.b;
+    el('clAOut').textContent = experiment.a; el('clBOut').textContent = experiment.b;
+  }
+  function render(force = false) {
+    if (!state) return;
+    el('clEntry').hidden = true; el('clRoom').hidden = false;
+    const teacher = state.role === 'teacher';
+    el('clRoomCode').textContent = state.code; el('clRole').textContent = participantText();
+    el('clJoined').textContent = say('Devices joined: ', 'อุปกรณ์ที่เข้าร่วม: ') + state.joined + say(' · includes devices that have left', ' · รวมเครื่องที่ออกไปแล้ว');
+    el('clShare').hidden = !teacher;
+    const loopback = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+    el('clLanSetup').hidden = !teacher || !loopback;
+    const link = new URL('/classroom.html', session.studentOrigin || location.origin); link.searchParams.set('room', state.code);
+    el('clJoinUrl').value = loopback && !session.studentOrigin ? '' : link.href;
+    el('clCopy').disabled = !el('clJoinUrl').value;
+    el('clWait').hidden = teacher || state.phase !== 'lobby';
+    const nextKey = [state.code, state.round, state.phase, state.role].join(':');
+    renderQuestion(force || nextKey !== renderKey);
+    if (nextKey !== renderKey && renderKey && state.question) el('clQuestionTitle').focus();
+    renderKey = nextKey;
+    el('clTeacherActions').hidden = !teacher;
+    el('clStart').hidden = state.phase !== 'lobby';
+    el('clRevealButton').hidden = state.phase !== 'question';
+    el('clNext').hidden = state.phase !== 'revealed' || state.step >= state.totalSteps - 1;
+    el('clClose').hidden = state.phase === 'closed';
+    el('clClosed').hidden = state.phase !== 'closed';
+    renderResults(); renderDemo(demoDesired || state.experiment);
+  }
+  async function control(command, extra = {}) {
+    if (!session || requestBusy) return;
+    requestBusy = true; buttonDisabled(true);
+    const currentGeneration = generation;
+    try {
+      const result = await api('control', credentials({command, revision: state.revision, ...extra}));
+      if (currentGeneration !== generation) return;
+      if (command === 'delete') { leave(); status('Room and answers deleted.', 'ลบห้องและคำตอบแล้ว'); }
+      else { accept(result); status('Room updated.', 'อัปเดตห้องแล้ว'); }
+    } catch (error) { errorStatus(error); if (error.code === 'stale_state') await poll(); }
+    finally { requestBusy = false; buttonDisabled(false); }
+  }
+  async function sendExperiment() {
+    if (demoSending || !demoDesired || !session || state.phase !== 'revealed') return;
+    const desired = {...demoDesired}, currentGeneration = generation;
+    demoSending = true; buttonDisabled(true);
+    try {
+      const result = await api('control', credentials({command:'experiment', revision:state.revision, experiment:desired}));
+      if (currentGeneration !== generation) return;
+      if (JSON.stringify(desired) === JSON.stringify(demoDesired)) demoDesired = null;
+      accept(result);
+    } catch (error) {
+      if (currentGeneration !== generation) return;
+      demoDesired = null; errorStatus(error); await poll();
+    } finally {
+      demoSending = false; buttonDisabled(false);
+      if (demoDesired) demoTimer = setTimeout(sendExperiment, 250);
+    }
+  }
+  function changeDemo() {
+    if (!state || state.role !== 'teacher' || state.phase !== 'revealed') return;
+    demoDesired = {a: +el('clA').value, b: +el('clB').value, type: el('clType').value};
+    renderDemo(demoDesired); clearTimeout(demoTimer); demoTimer = setTimeout(sendExperiment, 300);
+  }
+  function leave() {
+    generation++; clearTimeout(pollTimer); clearTimeout(demoTimer); session = state = null; demoDesired = null;
+    stopped = true; remember(null); renderKey = ''; el('clRoom').hidden = true; el('clEntry').hidden = false;
+    el('clCode').focus(); status('Left this device. The room stays open until the teacher ends it.', 'ออกจากอุปกรณ์นี้แล้ว ห้องยังเปิดจนกว่าครูจะจบชั้นเรียน');
+  }
+  function setLanguage(value) {
+    if (!['en','th'].includes(value)) return;
+    language = value; document.documentElement.lang = value;
+    document.title = say('LADME · Live classroom · v3.2.0', 'LADME · ห้องเรียนสด · v3.2.0');
+    for (const [node, text] of english) node.textContent = value === 'th' ? CLASSROOM_THAI[node.dataset.cl] || text : text;
+    el('clEnglish').setAttribute('aria-pressed', String(value === 'en')); el('clThai').setAttribute('aria-pressed', String(value === 'th'));
+    if (lastStatus) status(...lastStatus);
+    render(false);
+  }
+  el('clEnglish').onclick = () => setLanguage('en'); el('clThai').onclick = () => setLanguage('th');
+  el('clJoinForm').onsubmit = async event => {
+    event.preventDefault(); if (requestBusy) return;
+    requestBusy = true;
+    try { startSession(await api('join', {code:el('clCode').value.trim().toUpperCase()})); }
+    catch (error) { errorStatus(error); } finally { requestBusy = false; }
+  };
+  el('clCreateForm').onsubmit = async event => {
+    event.preventDefault(); if (requestBusy) return;
+    requestBusy = true;
+    try { startSession(await api('create', {teacherKey:el('clKey').value})); }
+    catch (error) { errorStatus(error); } finally { requestBusy = false; el('clKey').value = ''; }
+  };
+  el('clAnswerForm').onsubmit = async event => {
+    event.preventDefault(); if (!session || state.phase !== 'question') return;
+    const selected = el('clChoices').querySelector('input:checked');
+    if (state.question.choices.length && !selected) { status('Choose a prediction first.', 'เลือกคำคาดการณ์ก่อน', true); return; }
+    const currentGeneration = generation;
+    el('clSubmit').disabled = true;
+    try {
+      const result = await api('answer', credentials({round:state.round, choice:selected ? +selected.value : null, reason:el('clReason').value}));
+      if (currentGeneration !== generation) return;
+      accept(result); status('Your response is saved.', 'บันทึกคำตอบแล้ว');
+    } catch (error) { errorStatus(error); if (['answers_closed','stale_round'].includes(error.code)) await poll(); }
+    finally { el('clSubmit').disabled = false; }
+  };
+  for (const [id, action] of [['clStart','start'],['clRevealButton','reveal'],['clNext','next'],['clClose','close']]) el(id).onclick = () => control(action);
+  el('clDelete').onclick = () => { if (confirm(say('Delete this room and all its saved answers? This cannot be undone.', 'ลบห้องนี้พร้อมคำตอบทั้งหมด? ย้อนกลับไม่ได้'))) control('delete'); };
+  el('clLeave').onclick = leave;
+  el('clSetAddress').onclick = () => {
+    try {
+      const url = new URL(el('clStudentAddress').value);
+      if (!['http:','https:'].includes(url.protocol) || ['localhost','127.0.0.1','[::1]','0.0.0.0'].includes(url.hostname) || url.username || url.password) throw new Error('address');
+      session.studentOrigin = url.origin; remember(session); render();
+      status('Student link updated. Test it on a phone connected to the classroom Wi-Fi.', 'อัปเดตลิงก์แล้ว ทดสอบด้วยโทรศัพท์ที่ต่อ Wi-Fi ห้องเรียน');
+    } catch (_) { status('Enter this computer’s Wi-Fi address, including http:// and the port.', 'ใส่ที่อยู่ Wi-Fi ของคอมพิวเตอร์นี้ พร้อม http:// และหมายเลขพอร์ต', true); }
+  };
+  el('clCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(el('clJoinUrl').value); status('Student link copied. It contains only the room code.', 'คัดลอกลิงก์นักเรียนแล้ว มีเฉพาะรหัสห้อง'); }
+    catch (_) { el('clJoinUrl').focus(); el('clJoinUrl').select(); status('Copy the selected link.', 'คัดลอกลิงก์ที่เลือกไว้'); }
+  };
+  el('clExport').onclick = async () => {
+    if (!session) return;
+    try {
+      const result = await api('export', credentials());
+      const url = URL.createObjectURL(new Blob([JSON.stringify(result,null,2)], {type:'application/json'}));
+      const link = document.createElement('a'); link.href = url; link.download = 'LADME-class-' + session.code + '.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) { errorStatus(error); }
+  };
+  ['clA','clB','clType'].forEach(id => el(id).addEventListener('input', changeDemo));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && session) { clearTimeout(pollTimer); poll(); } });
+  const requested = new URL(location.href).searchParams.get('room')?.toUpperCase();
+  if (requested && /^[A-HJ-NP-Z2-9]{6}$/.test(requested)) el('clCode').value = requested;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storeKey));
+    if (saved && (!requested || saved.code === requested) && /^[A-HJ-NP-Z2-9]{6}$/.test(saved.code) && typeof saved.token === 'string' && ['teacher','student'].includes(saved.role)) {
+      session = saved; poll();
+    }
+  } catch (_) { /* No session to restore. */ }
+  if (location.protocol === 'file:') status('Open this classroom through the running server to join a live session.', 'เปิดห้องเรียนนี้ผ่านเซิร์ฟเวอร์ที่กำลังทำงานเพื่อเข้าร่วมชั้นเรียนสด', true);
+})();
+</script>
+</body></html>

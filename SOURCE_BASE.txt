@@ -1,0 +1,5 @@
+GitHub: https://github.com/freeingtone/LADME-Route-Explorer
+Commit: 9c6c970d1e0fdc157850cad8e9c2642c2e793f99
+Base version: 3.1.5
+Release: 3.2.0 / 20261120-live-classroom
+Prepared 2026-11-20. Remote repository unchanged.

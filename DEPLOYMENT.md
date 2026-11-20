@@ -1,3 +1,58 @@
+# Deploying the live classroom — v3.2.0
+Build: 20261120-live-classroom
+
+For a classroom LAN, use CLASSROOM-QUICKSTART.md. Python 3.9+ is required;
+SQLite ships with normal Python installations. No pip dependencies.
+
+The default command binds only localhost:
+    python3 classroom_server.py
+For student phones on the classroom Wi-Fi:
+    python3 classroom_server.py --host 0.0.0.0 --port 8080
+
+Start it from the extracted release folder. The server prints a random teacher
+creation key on each startup. Keep it private. Alternatively set a strong
+CLASSROOM_TEACHER_KEY environment variable (at least 12 characters); do not
+put it in browser code, a URL, or version control. Changing the creation key
+does not revoke existing per-room teacher tokens before room deletion/expiry.
+
+Private storage defaults to ~/.ladme-classroom/classroom.sqlite3. To override:
+    python3 classroom_server.py --data-dir /private/path/ladme-classroom
+The directory must be outside the project directory. Only index.html and
+classroom.html are served; source, databases, configuration and PHP files
+cannot be fetched through this Python server. Keep the database directory
+private, and handle copies/exports according to your classroom policy.
+
+The server deletes expired rooms every minute while running. On a later
+restart, expired rooms are inaccessible immediately; cleanup runs again.
+Stop with Ctrl+C. Rooms/tokens persist in the database until deletion/expiry;
+students reconnect by reloading the same browser tab with its sessionStorage.
+
+Internet hosting: use an HTTPS reverse proxy on a Python-capable host with
+persistent private storage. This release has not been deployed publicly.
+Forward /api/classroom/* and the two HTML pages to the same origin/server root;
+preserve the public Host header so origin validation works. Do not enable CORS
+or expose the development listener directly on the internet. Verify teacher
+key handling, TLS, storage permissions, expiry and capacity on that host.
+
+GitHub Pages cannot execute classroom_server.py or PHP. It can host the
+independent explorer. To use this release in class, share the Python server's
+student URL; a static GitHub classroom page alone cannot synchronize rooms.
+There is no automatic GitHub deployment in this package.
+
+EXISTING PHP ANALYTICS
+PHP analytics files and configuration from v3.1.5 are preserved. The Python
+server does not execute PHP; the optional counter can be unavailable in the
+LAN explorer. It does not affect rooms. Existing PHP hosting instructions
+remain below as a historical reference; Python classroom setup is separate.
+
+ROLLBACK
+Stop the classroom server and continue using the unchanged independent
+explorer, or restore the prior v3.1.5 website files. This release requires no
+changes to the old analytics database/configuration. No production migrations
+were executed. Keep an encrypted/private copy of classroom data only if needed;
+deleting a room in the teacher UI removes its saved classroom answers.
+
+PRIOR HOSTING NOTES
 # Deployment — v3.1.5
 Build: 20261110-count-only-mode
 

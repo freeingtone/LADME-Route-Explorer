@@ -1,0 +1,263 @@
+{
+  "title": {
+    "en": "Fitting is different from acting",
+    "th": "จับได้ ต่างจากออกฤทธิ์ได้"
+  },
+  "rounds": [
+    {
+      "id": "full",
+      "correct": 0,
+      "experiment": {
+        "a": 50,
+        "b": 0,
+        "type": "full"
+      },
+      "title": {
+        "en": "1 · Fit, then switch on",
+        "th": "1 · จับแล้วกระตุ้น"
+      },
+      "prompt": {
+        "en": "Imagine keys that fit and turn fully. As more of these keys are present, what do you expect?",
+        "th": "นึกถึงกุญแจที่ใส่ได้และหมุนได้เต็มที่ เมื่อมีกุญแจแบบนี้มากขึ้น คิดว่าจะเกิดอะไรขึ้น?"
+      },
+      "choices": [
+        {
+          "en": "The response rises toward a limit",
+          "th": "การตอบสนองเพิ่มขึ้นจนเข้าใกล้ขีดจำกัด"
+        },
+        {
+          "en": "The response rises without any limit",
+          "th": "การตอบสนองเพิ่มขึ้นอย่างไม่มีขีดจำกัด"
+        }
+      ],
+      "feedback": [
+        {
+          "en": "Yes: more agonist can increase the response, but the model has a maximum.",
+          "th": "ใช่: agonist ที่มากขึ้นเพิ่มการตอบสนองได้ แต่แบบจำลองมีผลสูงสุด"
+        },
+        {
+          "en": "Notice the limit: more agonist cannot make this system respond without a maximum.",
+          "th": "สังเกตขีดจำกัด: เพิ่ม agonist ก็ไม่ทำให้ระบบนี้ตอบสนองเพิ่มได้อย่างไม่จำกัด"
+        }
+      ],
+      "reveal": {
+        "en": "A full agonist binds and activates the receptor. At this round’s starting settings, 50% binding gives 50% response. Increase agonist concentration and watch the response approach its limit.",
+        "th": "Full agonist จับและกระตุ้นตัวรับ ที่ค่าเริ่มต้นของรอบนี้ จับ 50% ให้ผล 50% ลองเพิ่มความเข้มข้น agonist แล้วดูการตอบสนองเข้าใกล้ขีดจำกัด"
+      },
+      "discussion": {
+        "en": "Which part of the display shows binding, and which shows activation? A receptor is a protein that receives signals; real receptors are not rigid locks.",
+        "th": "ส่วนใดบอกการจับ ส่วนใดบอกการกระตุ้น? ตัวรับคือโปรตีนที่รับสัญญาณ ตัวรับจริงไม่ใช่แม่กุญแจแข็ง ๆ"
+      }
+    },
+    {
+      "id": "partial",
+      "correct": 1,
+      "experiment": {
+        "a": 50,
+        "b": 0,
+        "type": "partial"
+      },
+      "title": {
+        "en": "2 · A key that turns part-way",
+        "th": "2 · กุญแจที่หมุนได้บางส่วน"
+      },
+      "prompt": {
+        "en": "These keys fit, but turn only part-way. Can adding more reach the same maximum as keys that turn fully?",
+        "th": "กุญแจเหล่านี้ใส่ได้แต่หมุนได้บางส่วน เพิ่มอีกมาก ๆ แล้วจะได้ผลสูงสุดเท่ากุญแจที่หมุนได้เต็มที่หรือไม่?"
+      },
+      "choices": [
+        {
+          "en": "Yes, enough will always do it",
+          "th": "ได้ ถ้ามากพอก็ทำได้เสมอ"
+        },
+        {
+          "en": "No, their maximum remains lower in this system",
+          "th": "ไม่ได้ ผลสูงสุดยังต่ำกว่าในระบบนี้"
+        }
+      ],
+      "feedback": [
+        {
+          "en": "More partial agonist increases binding, but its maximum response remains lower in this system.",
+          "th": "เพิ่ม partial agonist ทำให้จับมากขึ้น แต่ผลสูงสุดยังต่ำกว่าในระบบนี้"
+        },
+        {
+          "en": "Yes: a partial agonist activates, but has a lower maximum response in the same system.",
+          "th": "ใช่: partial agonist กระตุ้นได้ แต่ให้ผลสูงสุดต่ำกว่าในระบบเดียวกัน"
+        }
+      ],
+      "reveal": {
+        "en": "A partial agonist binds and activates with a lower maximum in this system. At this round’s starting settings, 50% binding gives 20% response, and the ceiling is 40%. Binding and response are different measurements.",
+        "th": "Partial agonist จับและกระตุ้น แต่มีผลสูงสุดต่ำกว่าในระบบนี้ ที่ค่าเริ่มต้นของรอบนี้ จับ 50% ให้ผล 20% และเพดานผลคือ 40% การจับกับการตอบสนองเป็นคนละสิ่งที่วัด"
+      },
+      "discussion": {
+        "en": "Explain why many occupied receptors can still produce a smaller response. The 40% ceiling is invented for this lesson.",
+        "th": "อธิบายว่าทำไมตัวรับถูกจับมากแต่ให้ผลน้อยกว่าได้ เพดาน 40% นี้สมมติขึ้นเพื่อบทเรียน"
+      }
+    },
+    {
+      "id": "alone",
+      "correct": 1,
+      "experiment": {
+        "a": 0,
+        "b": 50,
+        "type": "full"
+      },
+      "title": {
+        "en": "3 · Fit without switching on",
+        "th": "3 · จับได้แต่ไม่กระตุ้น"
+      },
+      "prompt": {
+        "en": "Now there are only keys that fit but cannot turn. What happens without any turning keys?",
+        "th": "ตอนนี้มีแต่กุญแจที่ใส่ได้แต่หมุนไม่ได้ ถ้าไม่มีกุญแจที่หมุนได้ จะเกิดอะไรขึ้น?"
+      },
+      "choices": [
+        {
+          "en": "Binding alone switches the response on",
+          "th": "แค่จับก็ทำให้เกิดการตอบสนอง"
+        },
+        {
+          "en": "There is no activation in this model",
+          "th": "ไม่มีการกระตุ้นในแบบจำลองนี้"
+        }
+      ],
+      "feedback": [
+        {
+          "en": "Binding alone does not activate these receptors: the antagonist has no activating effect in this model.",
+          "th": "การจับอย่างเดียวไม่กระตุ้นตัวรับเหล่านี้ antagonist ไม่กระตุ้นในแบบจำลองนี้"
+        },
+        {
+          "en": "Yes: the antagonist occupies receptors without activating them, so the response stays at zero here.",
+          "th": "ใช่: antagonist จับตัวรับโดยไม่กระตุ้น การตอบสนองที่นี่จึงเป็นศูนย์"
+        }
+      ],
+      "reveal": {
+        "en": "An antagonist blocks an agonist’s action. Our reversible competitive antagonist binds without activating. At this round’s starting settings, antagonist binding is 50% while response is 0%; it does not cause an opposite response.",
+        "th": "Antagonist ยับยั้งผลของ agonist ตัวอย่างแบบแข่งขันที่ย้อนกลับได้ของเราจับโดยไม่กระตุ้น ที่ค่าเริ่มต้นของรอบนี้ antagonist จับ 50% แต่ผลเป็น 0% ไม่ได้ทำให้เกิดผลตรงข้าม"
+      },
+      "discussion": {
+        "en": "What evidence shows that binding does not necessarily mean activation? This model assumes no baseline receptor activity.",
+        "th": "หลักฐานใดแสดงว่าจับได้ไม่ได้แปลว่ากระตุ้นได้เสมอ? แบบจำลองนี้สมมติไม่มีการทำงานพื้นฐานของตัวรับ"
+      }
+    },
+    {
+      "id": "blocked",
+      "correct": 0,
+      "experiment": {
+        "a": 50,
+        "b": 100,
+        "type": "full"
+      },
+      "title": {
+        "en": "4 · Compete for the same place",
+        "th": "4 · แข่งขันจับตำแหน่งเดียวกัน"
+      },
+      "prompt": {
+        "en": "Keep the turning-key concentration the same and add keys that fit but cannot turn. What do you expect?",
+        "th": "คงความเข้มข้นกุญแจที่หมุนได้ แล้วเพิ่มกุญแจที่ใส่ได้แต่หมุนไม่ได้ คิดว่าจะเกิดอะไรขึ้น?"
+      },
+      "choices": [
+        {
+          "en": "The response falls",
+          "th": "การตอบสนองลดลง"
+        },
+        {
+          "en": "The response must increase",
+          "th": "การตอบสนองต้องเพิ่มขึ้น"
+        },
+        {
+          "en": "Binding can never change the response",
+          "th": "การจับไม่มีทางเปลี่ยนการตอบสนอง"
+        }
+      ],
+      "feedback": [
+        {
+          "en": "Yes: competition reduces agonist binding and response at the same agonist concentration.",
+          "th": "ใช่: การแข่งขันลดการจับของ agonist และลดผล แม้ความเข้มข้น agonist เท่าเดิม"
+        },
+        {
+          "en": "The added antagonist does not activate: it competes for receptors and reduces agonist action here.",
+          "th": "antagonist ที่เพิ่มไม่กระตุ้น แต่แข่งขันจับตัวรับและลดผล agonist ที่นี่"
+        },
+        {
+          "en": "Changing who binds changes how many receptors the agonist can activate in this model.",
+          "th": "การเปลี่ยนว่าใครจับอยู่เปลี่ยนจำนวนตัวรับที่ agonist กระตุ้นได้ในแบบจำลองนี้"
+        }
+      ],
+      "reveal": {
+        "en": "This is reversible competitive antagonism: either molecule can bind the same place, and both can come off again. At this round’s starting settings, agonist binding is 25%, antagonist binding 50%, and response 25% in this example.",
+        "th": "นี่คือการต้านแบบแข่งขันที่ย้อนกลับได้ โมเลกุลทั้งคู่จับตำแหน่งเดียวกันและหลุดได้ ที่ค่าเริ่มต้นของรอบนี้ agonist จับ 25% antagonist จับ 50% และผลเป็น 25%"
+      },
+      "discussion": {
+        "en": "Compare with round 1: which concentration stayed the same, and which changed? Concentration means amount in a given volume.",
+        "th": "เทียบรอบ 1 ความเข้มข้นใดเท่าเดิมและค่าใดเปลี่ยน? ความเข้มข้นคือปริมาณสารในปริมาตรหนึ่ง"
+      }
+    },
+    {
+      "id": "rescue",
+      "correct": 0,
+      "experiment": {
+        "a": 1000,
+        "b": 100,
+        "type": "full"
+      },
+      "title": {
+        "en": "5 · Compete back",
+        "th": "5 · แข่งขันกลับ"
+      },
+      "prompt": {
+        "en": "Keep antagonist concentration fixed and increase agonist concentration. What can happen in this reversible competition model?",
+        "th": "คงความเข้มข้น antagonist แล้วเพิ่มความเข้มข้น agonist ในแบบจำลองการแข่งขันที่ย้อนกลับได้นี้จะเกิดอะไรขึ้น?"
+      },
+      "choices": [
+        {
+          "en": "The response can rise again",
+          "th": "การตอบสนองเพิ่มขึ้นได้อีก"
+        },
+        {
+          "en": "The response must stay at zero",
+          "th": "การตอบสนองต้องเป็นศูนย์ตลอด"
+        }
+      ],
+      "feedback": [
+        {
+          "en": "Yes: more agonist can compete successfully, so response rises toward the same limiting maximum.",
+          "th": "ใช่: agonist ที่มากขึ้นแข่งขันจับได้มากขึ้น ผลจึงเพิ่มเข้าใกล้ขีดจำกัดสูงสุดเดิม"
+        },
+        {
+          "en": "The antagonist can come off again, so more agonist can compete and increase the response.",
+          "th": "antagonist หลุดได้ agonist ที่มากขึ้นจึงแข่งขันจับและเพิ่มผลได้"
+        }
+      ],
+      "reveal": {
+        "en": "More agonist can overcome reversible competition in this model. The full-agonist maximum is unchanged, but more concentration is needed for the same response. These are invented units, not advice to take more medicine.",
+        "th": "เพิ่ม agonist เพื่อเอาชนะการแข่งขันแบบย้อนกลับได้ในแบบจำลองนี้ได้ ผลสูงสุดของ full agonist ไม่เปลี่ยน แต่ต้องใช้ความเข้มข้นมากขึ้นเพื่อได้ผลเท่าเดิม หน่วยนี้สมมติขึ้น ไม่ใช่คำแนะนำให้เพิ่มยา"
+      },
+      "discussion": {
+        "en": "Does more drug always mean more benefit? Responses can approach a limit while unwanted effects may increase.",
+        "th": "ยามากขึ้นแปลว่าเป็นประโยชน์มากขึ้นเสมอหรือไม่? ผลอาจถึงขีดจำกัดแต่ผลไม่พึงประสงค์ยังเพิ่มได้"
+      }
+    },
+    {
+      "id": "reflection",
+      "experiment": null,
+      "title": {
+        "en": "6 · Explain the meaning",
+        "th": "6 · อธิบายความหมาย"
+      },
+      "prompt": {
+        "en": "Complete in your own words: “Binding is different from activation because…” Then explain how blood carries a medicine to tissues.",
+        "th": "เติมด้วยคำของคุณเอง: “การจับต่างจากการกระตุ้น เพราะ…” แล้วอธิบายว่าเลือดพายาไปยังเนื้อเยื่ออย่างไร"
+      },
+      "choices": [],
+      "feedback": [],
+      "reveal": {
+        "en": "Compare your reasoning: an agonist binds and activates; our antagonist binds without activating. A partial agonist has a lower maximum in the same system. Blood carries medicines to tissues; medicines do not travel straight to one chosen organ. Not all drugs act through receptors.",
+        "th": "เทียบเหตุผลของคุณ: agonist จับและกระตุ้น ส่วน antagonist ของเราจับโดยไม่กระตุ้น Partial agonist มีผลสูงสุดต่ำกว่าในระบบเดียวกัน เลือดพายาไปยังเนื้อเยื่อ ยาไม่ได้เดินทางตรงสู่อวัยวะที่เลือกเพียงแห่งเดียว และยาไม่ได้ออกฤทธิ์ผ่านตัวรับทุกชนิด"
+      },
+      "discussion": {
+        "en": "Real-world anchors: salbutamol activates airway receptors; caffeine blocks adenosine receptors. H1 antihistamines block histamine’s effects but are generally inverse agonists, a mechanism outside this model. A model, not a prescribing guide.",
+        "th": "เชื่อมกับยาจริง: ซาลบูทามอลกระตุ้นตัวรับในทางเดินหายใจ คาเฟอีนยับยั้งตัวรับอะดีโนซีน ยาต้านฮิสตามีน H1 ยับยั้งผลฮิสตามีนแต่โดยทั่วไปเป็น inverse agonist ซึ่งอยู่นอกแบบจำลองนี้ เป็นแบบจำลอง ไม่ใช่แนวทางสั่งยา"
+      }
+    }
+  ]
+}

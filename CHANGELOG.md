@@ -1,3 +1,16 @@
+# v3.2.0 — Live classroom for agonists and antagonists
+Build: 20261120-live-classroom
+Base: GitHub freeingtone/LADME-Route-Explorer main at 9c6c970d1e0fdc157850cad8e9c2642c2e793f99 (v3.1.5).
+
+- Added a separate bilingual classroom page linked from Pharmacology. The four existing tabs, PK/PD maths and explorer state are preserved.
+- Teacher-created six-character rooms, private teacher creation key, per-room teacher tokens and numbered student devices. Session-only browser reconnection.
+- Six meaning-first rounds: full agonist, partial agonist, antagonist alone, reversible competition, more agonist, and written reflection. Predictions are private from classmates until reveal; one explanatory response per option.
+- Teacher-paced reveal and advance; live answer counts, shared receptor demonstration, no scores/timers/rankings. Private teacher review of written reasons, JSON summary export, close/delete and 12-hour expiry.
+- Added a Python standard-library/SQLite classroom server. No third-party service or new network asset. Phone-friendly native controls, focus rings and reduced-motion CSS.
+- Added loopback-link guidance, authentication/validation/expiry checks and concurrent-response tests. Original PK regression stdout identical before and after.
+- Real HTTP test passed for 60 concurrent student joins/submissions; Chromium could not open because the environment denies its socket call. Visual and physical classroom checks remain Pending.
+- Existing PHP analytics files preserved; Python server does not execute PHP.
+
 # v3.1.5 — Count-only counter for hosts that confine PHP to the web folder (InfinityFree)
 Build: `20261110-count-only-mode`
 
