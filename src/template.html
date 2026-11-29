@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LADME Route Explorer · v3.2.1</title>
+<title>LADME Route Explorer · v3.2.2</title>
 <!-- APP_STYLES -->
 </head>
 <body class="beginner" data-active-tab="simulation">
 <header>
 <div class="brand">◉ &nbsp;LADME <span style="font-weight:400">Explorer</span>
 </div>
-<span class="badge">PHARMACOLOGY · ORAL / SC / IV · v3.2.1</span>
+<span class="badge">PHARMACOLOGY · ORAL / SC / IV · v3.2.2</span>
 <div class="language-control" data-no-translate>
 <span id="languageLabel">Language / ภาษา</span>
 <div role="group" aria-labelledby="languageLabel">
@@ -337,7 +337,7 @@
 <span>time to highest amount</span>
 </div>
 </div>
-<section class="dose-response-card" aria-labelledby="doseResponseHeading"><h3 id="doseResponseHeading">Explore dose and response</h3><p>Predict: if every dose were larger, would the response always increase by the same amount? Move the slider, then compare the dot and the curve.</p><label for="doseScale">Dose multiplier for this experiment <output id="doseScaleOut">1.00×</output></label><input type="range" id="doseScale" min="0" max="3" step="0.05" value="1"><p id="doseResult"></p><svg id="doseResponseChart" viewBox="0 0 400 240" role="img" aria-label="Hypothetical response versus dose multiplier at the selected time"></svg><p>Horizontal axis: multiplier applied to every scheduled dose. Vertical axis: hypothetical response, percent of maximum. The dot shows your selected multiplier at the current time.</p><p class="dose-note">This is a separate prediction: the original blood graph and simulation remain at their original doses. The model assumes linear pharmacokinetics, constant volume and an immediate reversible response to parent drug in blood. No delay, protein binding, metabolites, toxicity or individual differences are modelled. Numbers are invented, not prescribing guidance.</p><details class="advanced-only"><summary>Advanced · response model</summary><p>Scaled blood amount = current simulated blood amount × dose multiplier. Response (%) = 100 × amount / (50 teaching units + amount). The half-maximum amount is 50 units. This is an amount-based proxy for concentration under an assumed constant volume; the curve is dose versus response at the selected time, not a fitted clinical dose–response curve.</p></details></section><section class="advanced-only exposure-section" aria-label="Advanced exposure analysis">
+<section class="dose-response-card" aria-labelledby="doseResponseHeading"><h3 id="doseResponseHeading">Explore effects and unwanted effects</h3><p>Predict: as the dose rises, could an unwanted effect rise too? Move the slider and compare both curves at the selected time.</p><label for="doseScale">Dose multiplier for this experiment <output id="doseScaleOut">1.00×</output></label><input type="range" id="doseScale" min="0" max="3" step="0.05" value="1"><p id="doseResult"></p><p id="sideResult"></p><svg id="doseResponseChart" viewBox="0 0 400 240" role="img" aria-label="Hypothetical intended effect and unwanted effect versus dose multiplier at the selected time"></svg><p><b>Solid curve and circle:</b> intended effect. <b>Dashed curve and square:</b> unwanted effect. Each is shown as a percentage of its own invented maximum.</p><p>Horizontal axis: multiplier applied to every scheduled dose. Vertical axis: modelled effect relative to that effect’s maximum. The markers show your selected multiplier at the current time.</p><p class="dose-note">This is a separate prediction: the original blood graph and simulation remain at their original doses. Both curves use invented parameters and assume linear pharmacokinetics, constant volume and immediate reversible effects of parent drug in blood. The unwanted-effect curve is an illustration, not a probability of side effects, a toxicity threshold, a real therapeutic window or prescribing guidance. Real effects can occur at different doses and vary among people.</p><details class="advanced-only"><summary>Advanced · response model</summary><p>Scaled blood amount = current simulated blood amount × dose multiplier. Intended effect (%) = 100 × amount / (50 + amount). Unwanted effect (%) = 100 × amount² / (150² + amount²). The half-maximum amounts are 50 and 150 teaching units respectively. A constant-volume assumption lets amount stand in for concentration; both responses are instantaneous and illustrative. Neither curve models protein binding, metabolites, delayed effects or individual variability.</p></details></section><section class="advanced-only exposure-section" aria-label="Advanced exposure analysis">
 <h3>Advanced · total exposure</h3>
 <div class="metrics exposure-metrics">
 <div>
@@ -603,7 +603,7 @@
 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 public-domain dedication</a>. Images are embedded so this file works offline. Source links require internet access.</p>
 </details>
 <details class="card" id="debugPanel">
-<summary>Version & diagnostics · v3.2.1</summary>
+<summary>Version & diagnostics · v3.2.2</summary>
 <p>
 <b>Build:</b> <span id="buildInfo">
 </span>
@@ -626,7 +626,7 @@
 </pre>
 </details>
 </section>
-<footer>Version 3.2.1 · Build 20261130-dose-response · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
+<footer>Version 3.2.2 · Build 20261130-side-effects · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
 </main>
 <div class="playback-dock">
 <div class="transport" role="region" aria-label="Simulation playback">

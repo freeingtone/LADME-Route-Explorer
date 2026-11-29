@@ -872,7 +872,7 @@ function tick(ts){
 }
 requestAnimationFrame(tick);
 // Diagnostic instrumentation; does not alter the pharmacokinetic equations.
-const APP_VERSION='3.2.1', BUILD_ID='20261130-dose-response', MODEL_VERSION='route-release-two-pool-profiles-v7';
+const APP_VERSION='3.2.2', BUILD_ID='20261130-side-effects', MODEL_VERSION='route-release-two-pool-profiles-v7';
 const debugEvents=[];
 function debugSnapshot(){
   const p=medicines[selectedMedicine],s=data[Math.min(2400,Math.round(time*100))];
@@ -1203,9 +1203,9 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
-  "LADME Route Explorer · v3.2.1": "สำรวจเส้นทางยา LADME · v3.2.1",
+  "LADME Route Explorer · v3.2.2": "สำรวจเส้นทางยา LADME · v3.2.2",
   "Explorer": "สำรวจเส้นทางยา",
-  "PHARMACOLOGY · ORAL / SC / IV · v3.2.1": "เภสัชวิทยา · กิน / SC / IV · v3.2.1",
+  "PHARMACOLOGY · ORAL / SC / IV · v3.2.2": "เภสัชวิทยา · กิน / SC / IV · v3.2.2",
   "AN INTERACTIVE PHARMACOLOGY LESSON": "บทเรียนเภสัชวิทยาแบบโต้ตอบ",
   "How does a medicine travel through the body?": "ยาเดินทางผ่านร่างกายอย่างไร?",
   "What happens after you take a medicine? Watch it enter the blood, move into tissues, change in the liver, and leave the body. Explore each step at your own pace.": "หลังจากรับยาแล้วเกิดอะไรขึ้น? ดูยาเข้าสู่เลือด กระจายไปยังเนื้อเยื่อ เปลี่ยนแปลงที่ตับ และออกจากร่างกาย สำรวจแต่ละขั้นตามจังหวะของคุณ",
@@ -1644,7 +1644,7 @@ const THAI_TEXT = Object.freeze({
   "Kidneys · SVG Repo": "ไต · SVG Repo",
   "CC0 1.0 public-domain dedication": "CC0 1.0 อุทิศให้เป็นสาธารณสมบัติ",
   ". Images are embedded so this file works offline. Source links require internet access.": "ฝังภาพไว้ให้ทำงานออฟไลน์ได้ ลิงก์อ้างอิงต้องใช้อินเทอร์เน็ต",
-  "Version & diagnostics · v3.2.1": "รุ่นและการตรวจสอบ · v3.2.1",
+  "Version & diagnostics · v3.2.2": "รุ่นและการตรวจสอบ · v3.2.2",
   "Build:": "บิลด์:",
   "Model:": "แบบจำลอง:",
   "Known limitation:": "ข้อจำกัดที่ทราบ:",
@@ -1653,7 +1653,7 @@ const THAI_TEXT = Object.freeze({
   "Download debug report": "ดาวน์โหลดรายงานตรวจสอบ",
   "Clear event history": "ล้างประวัติเหตุการณ์",
   "Session-only event history; no automatic uploads or persistent storage.": "ประวัติเหตุการณ์อยู่เฉพาะระหว่างใช้งาน ไม่มีอัปโหลดอัตโนมัติหรือเก็บถาวร",
-  "Version 3.2.1 · Build 20261130-dose-response · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.2.1 · บิลด์ 20261130-dose-response · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
+  "Version 3.2.2 · Build 20261130-side-effects · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.2.2 · บิลด์ 20261130-side-effects · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
   "▶ Start simulation": "▶ เริ่มจำลอง",
   "↺ Reset": "↺ เริ่มใหม่",
   "Speed": "ความเร็ว",
@@ -2109,7 +2109,21 @@ const THAI_TEXT = Object.freeze({
   "Response (%)": "การตอบสนอง (%)",
   "h · scaled blood amount:": "ชม. · ปริมาณเลือดที่ปรับ:",
   "units · predicted response:": "หน่วย · การตอบสนองที่คาด:",
-  "No drug has reached blood at this time, so all dose multipliers give zero response here.": "ขณะนี้ยายังไม่ถึงเลือด ทุกตัวคูณจึงให้ผลเป็นศูนย์"
+  "No drug has reached blood at this time, so all dose multipliers give zero response here.": "ขณะนี้ยายังไม่ถึงเลือด ทุกตัวคูณจึงให้ผลเป็นศูนย์",
+  "Explore effects and unwanted effects": "สำรวจผลที่ต้องการและผลไม่พึงประสงค์",
+  "Predict: as the dose rises, could an unwanted effect rise too? Move the slider and compare both curves at the selected time.": "คาดการณ์: เมื่อเพิ่มปริมาณยา ผลไม่พึงประสงค์อาจเพิ่มด้วยหรือไม่? เลื่อนตัวเลื่อนแล้วเปรียบเทียบกราฟทั้งสอง ณ เวลาที่เลือก",
+  "Solid curve and circle:": "เส้นทึบและวงกลม:",
+  "intended effect.": "ผลที่ต้องการ",
+  "Dashed curve and square:": "เส้นประและสี่เหลี่ยม:",
+  "unwanted effect.": "ผลไม่พึงประสงค์",
+  "Each is shown as a percentage of its own invented maximum.": "แต่ละเส้นแสดงเป็นร้อยละของผลสูงสุดสมมติของตนเอง",
+  "Horizontal axis: multiplier applied to every scheduled dose. Vertical axis: modelled effect relative to that effect’s maximum. The markers show your selected multiplier at the current time.": "แกนนอน: ตัวคูณยาทุกครั้งตามตาราง แกนตั้ง: ผลจากแบบจำลองเทียบกับผลสูงสุดของผลนั้น จุดแสดงตัวคูณที่เลือก ณ เวลาปัจจุบัน",
+  "This is a separate prediction: the original blood graph and simulation remain at their original doses. Both curves use invented parameters and assume linear pharmacokinetics, constant volume and immediate reversible effects of parent drug in blood. The unwanted-effect curve is an illustration, not a probability of side effects, a toxicity threshold, a real therapeutic window or prescribing guidance. Real effects can occur at different doses and vary among people.": "นี่คือการคาดการณ์แยกต่างหาก กราฟเลือดและแบบจำลองเดิมใช้ปริมาณยาเดิม ทั้งสองกราฟใช้ค่าที่สมมติขึ้น โดยสมมติจลนศาสตร์เชิงเส้น ปริมาตรคงที่ และผลของยาต้นแบบในเลือดที่เกิดทันทีและย้อนกลับได้ กราฟผลไม่พึงประสงค์เป็นเพียงภาพประกอบ ไม่ใช่ความน่าจะเป็นที่จะเกิดผลข้างเคียง เกณฑ์พิษ ช่วงการรักษาจริง หรือคำแนะนำสั่งยา ผลจริงเกิดได้ที่ปริมาณยาต่างกันและแตกต่างระหว่างบุคคล",
+  "Scaled blood amount = current simulated blood amount × dose multiplier. Intended effect (%) = 100 × amount / (50 + amount). Unwanted effect (%) = 100 × amount² / (150² + amount²). The half-maximum amounts are 50 and 150 teaching units respectively. A constant-volume assumption lets amount stand in for concentration; both responses are instantaneous and illustrative. Neither curve models protein binding, metabolites, delayed effects or individual variability.": "ปริมาณเลือดที่ปรับ = ปริมาณเลือดปัจจุบัน × ตัวคูณยา ผลที่ต้องการ (%) = 100 × ปริมาณ / (50 + ปริมาณ) ผลไม่พึงประสงค์ (%) = 100 × ปริมาณ² / (150² + ปริมาณ²) ปริมาณที่ให้ผลครึ่งสูงสุดคือ 50 และ 150 หน่วยสมมติตามลำดับ สมมติปริมาตรคงที่ให้ใช้ปริมาณแทนความเข้มข้น ทั้งสองผลเกิดทันทีและเป็นเพียงภาพประกอบ ไม่จำลองการจับโปรตีน เมแทบอไลต์ ผลล่าช้า หรือความแตกต่างระหว่างบุคคล",
+  "Hypothetical intended effect and unwanted effect versus dose multiplier at the selected time": "ผลที่ต้องการและผลไม่พึงประสงค์สมมติเทียบตัวคูณยาที่เวลาที่เลือก",
+  "Unwanted effect:": "ผลไม่พึงประสงค์:",
+  "Intended effect:": "ผลที่ต้องการ:",
+  "% of its own maximum": "% ของผลสูงสุดของผลนั้น"
 });
 
 // Translate presentation nodes only. Keep controls, answers, identifiers and model data intact.
@@ -2236,13 +2250,16 @@ if(document.body.nodeType===1&&window.location&&typeof fetch==='function')record
 
 // Separate effect prediction; no mutation of the PK solver or dose schedule.
 function doseEffect(amount){return 100*amount/(50+amount)}
+function unwantedEffect(amount){return 100*amount*amount/(150*150+amount*amount)}
 function renderDoseResponse(){
  const input=$('doseScale'); if(!input || !data)return;
  const factor=+input.value, blood=data[Math.min(2400,Math.round(time*100))][2], amount=blood*factor, response=doseEffect(amount);
  $('doseScaleOut').textContent=factor.toFixed(2)+'×';
+ $('sideResult').textContent='Intended effect: '+response.toFixed(1)+'% of its own maximum · Unwanted effect: '+unwantedEffect(amount).toFixed(1)+'% of its own maximum.';
  $('doseResult').textContent='At '+time.toFixed(2)+' h · scaled blood amount: '+amount.toFixed(1)+' units · predicted response: '+response.toFixed(1)+'%.'+(blood<1e-10?' No drug has reached blood at this time, so all dose multipliers give zero response here.':'');
  const X=v=>45+v/3*330,Y=v=>195-v/100*165;
+ const adverse=Array.from({length:61},(_,i)=>{const v=i/20;return (i?'L':'M')+X(v).toFixed(2)+','+Y(unwantedEffect(blood*v)).toFixed(2)}).join(' ');
  const curve=Array.from({length:61},(_,i)=>{const v=i/20;return (i?'L':'M')+X(v).toFixed(2)+','+Y(doseEffect(blood*v)).toFixed(2)}).join(' ');
- $('doseResponseChart').innerHTML=[0,50,100].map(v=>`<line x1="45" x2="375" y1="${Y(v)}" y2="${Y(v)}" stroke="#cad8d0"/><text x="40" y="${Y(v)+5}" text-anchor="end" font-size="16">${v}%</text>`).join('')+[0,1,2,3].map(v=>`<text x="${X(v)}" y="215" text-anchor="middle" font-size="16">${v}×</text>`).join('')+`<path d="${curve}" fill="none" stroke="#70448a" stroke-width="3"/><circle cx="${X(factor)}" cy="${Y(response)}" r="6" fill="#70448a"/><text x="48" y="16" font-size="15">Response (%)</text><text x="210" y="237" text-anchor="middle" font-size="15">Dose multiplier</text>`;
+ $('doseResponseChart').innerHTML=[0,50,100].map(v=>`<line x1="45" x2="375" y1="${Y(v)}" y2="${Y(v)}" stroke="#cad8d0"/><text x="40" y="${Y(v)+5}" text-anchor="end" font-size="16">${v}%</text>`).join('')+[0,1,2,3].map(v=>`<text x="${X(v)}" y="215" text-anchor="middle" font-size="16">${v}×</text>`).join('')+`<path d="${curve}" fill="none" stroke="#70448a" stroke-width="3"/><path d="${adverse}" fill="none" stroke="#a44731" stroke-width="3" stroke-dasharray="7 4"/><circle cx="${X(factor)}" cy="${Y(response)}" r="6" fill="#70448a"/><rect x="${X(factor)-5}" y="${Y(unwantedEffect(amount))-5}" width="10" height="10" fill="#a44731" stroke="white"/><text x="48" y="16" font-size="15">Response (%)</text><text x="210" y="237" text-anchor="middle" font-size="15">Dose multiplier</text>`;
 }
 $('doseScale').addEventListener('input',renderDoseResponse);renderDoseResponse();

@@ -1,3 +1,7 @@
+v3.2.2 · 20261130-side-effects
+
+The dose–response experiment compares an intended effect with an illustrative unwanted effect; both are modelled relative to their own maxima. They do not predict real efficacy or toxicity.
+
 v3.2.1 · 20261130-dose-response
 
 The Simulation tab includes a separate dose-multiplier versus response prediction at the selected time. It assumes linear PK, constant volume, immediate reversible Emax response, half-maximum at 50 amount units; it is not a clinical or toxicity model. The multiplier does not change the underlying PK simulation.

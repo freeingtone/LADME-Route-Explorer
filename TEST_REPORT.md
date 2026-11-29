@@ -1,3 +1,7 @@
+# v3.2.2 verification
+
+Passed: original PK output byte-identical, all existing Node suites, added unwanted-effect checks and 15 classroom server tests. Pending: visual browser, mobile and screen-reader checks. The unwanted-effect curve is invented and does not represent risk or clinical thresholds.
+
 # v3.2.1 verification
 
 Passed: original PK regression stdout identical to v3.2.0; all existing Node suites; classroom server tests; new dose-response zero, half-maximum, saturation, time scaling and PK-state checks. Pending: visual browser, mobile, Thai layout and screen-reader verification. The model is illustrative, not fitted to real drugs.

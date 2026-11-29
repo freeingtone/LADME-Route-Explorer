@@ -13,3 +13,7 @@ els.doseScale.value='1';run('setSimulationTime(0);renderDoseResponse()');assert(
 run('setSimulationTime(3)');els.doseScale.value='2';run('renderDoseResponse()');const blood=run('data[300][2]');assert(els.doseResult.textContent.includes((blood*2).toFixed(1)));assert(els.doseResult.textContent.includes((100*blood*2/(50+blood*2)).toFixed(1)));assert(els.doseResponseChart.innerHTML.includes('<circle'));
 const saved=run('JSON.stringify({time,playing,currentRoute,p:params(),plan:doseTimes(),data})');els.doseScale.value='3';run('renderDoseResponse()');assert.equal(run('JSON.stringify({time,playing,currentRoute,p:params(),plan:doseTimes(),data})'),saved);
 console.log('PASS dose–response: zero, half maximum, saturation, time-linked blood scaling, graph point and unchanged PK state.');
+
+assert.equal(run('unwantedEffect(0)'),0);assert.equal(run('unwantedEffect(150)'),50);assert(run('unwantedEffect(300)')>run('unwantedEffect(150)'));
+assert(els.sideResult.textContent.includes('Unwanted effect:'));assert(els.doseResponseChart.innerHTML.includes('stroke-dasharray'));assert(els.doseResponseChart.innerHTML.includes('<rect'));
+console.log('PASS unwanted-effect curve: zero, half-maximum, increasing response, dashed curve and square marker.');

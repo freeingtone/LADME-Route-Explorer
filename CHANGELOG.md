@@ -1,3 +1,7 @@
+# v3.2.2 — Intended and unwanted effects
+
+Added an illustrative unwanted-effect curve and reading, shown alongside intended effect. Parameters are invented; the effect percentage is not side-effect probability or a clinical safety threshold. PK equations remain unchanged.
+
 # v3.2.1 — Interactive dose–response
 
 Added a time-linked hypothetical dose multiplier and saturating response curve in Simulation, with English/Thai teaching text and advanced equation. Original PK calculations and settings unchanged.
