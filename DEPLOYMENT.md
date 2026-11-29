@@ -1,3 +1,7 @@
+v3.2.1 · 20261130-dose-response
+
+The Simulation tab includes a separate dose-multiplier versus response prediction at the selected time. It assumes linear PK, constant volume, immediate reversible Emax response, half-maximum at 50 amount units; it is not a clinical or toxicity model. The multiplier does not change the underlying PK simulation.
+
 # Deploying the live classroom — v3.2.0
 Build: 20261120-live-classroom
 

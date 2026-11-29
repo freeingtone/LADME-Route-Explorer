@@ -1,3 +1,7 @@
+# v3.2.1 — Interactive dose–response
+
+Added a time-linked hypothetical dose multiplier and saturating response curve in Simulation, with English/Thai teaching text and advanced equation. Original PK calculations and settings unchanged.
+
 # v3.2.0 — Live classroom for agonists and antagonists
 Build: 20261120-live-classroom
 Base: GitHub freeingtone/LADME-Route-Explorer main at 9c6c970d1e0fdc157850cad8e9c2642c2e793f99 (v3.1.5).

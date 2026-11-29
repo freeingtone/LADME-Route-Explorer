@@ -1,3 +1,7 @@
+# v3.2.1 verification
+
+Passed: original PK regression stdout identical to v3.2.0; all existing Node suites; classroom server tests; new dose-response zero, half-maximum, saturation, time scaling and PK-state checks. Pending: visual browser, mobile, Thai layout and screen-reader verification. The model is illustrative, not fitted to real drugs.
+
 # QA / test report — v3.2.0
 Build: 20261120-live-classroom
 

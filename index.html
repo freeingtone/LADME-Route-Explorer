@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LADME Route Explorer · v3.2.0</title>
+<title>LADME Route Explorer · v3.2.1</title>
 <style>
 
 :root{
@@ -1587,13 +1587,15 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 .visit-counter{max-width:1100px;margin:20px auto;padding:16px 20px;font-size:14px;line-height:1.6;color:#294f54}.visit-counter #visitCount{font-size:16px;font-weight:700}@media print{.visit-counter{display:none}}
 
 .classroom-invite{border:1px solid #8da99b;border-left:5px solid #a47b24;background:#f7f1de;border-radius:12px;padding:18px;margin:20px 0}.classroom-invite h3{margin-top:0}.classroom-link{display:inline-flex;align-items:center;min-height:46px;border-radius:8px;background:#075f59;color:#fff;padding:10px 16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.classroom-link:focus-visible{outline:3px solid #8a5200;outline-offset:3px}@media print{.classroom-invite{display:none}}
+
+.dose-response-card{margin:24px 0;padding:20px;background:#f7f2fa;border:1px solid #9c82aa;border-radius:14px}.dose-response-card label{display:block;font-weight:700}.dose-response-card input{width:100%;min-height:44px}.dose-response-card svg{width:100%;height:auto;display:block;max-width:640px}.dose-response-card .dose-note{font-size:15px}.dose-response-card summary{min-height:44px;padding:10px 0;cursor:pointer}@media(max-width:390px){.dose-response-card{padding:10px}.dose-response-card svg text{font-size:18px}}
 </style>
 </head>
 <body class="beginner" data-active-tab="simulation">
 <header>
 <div class="brand">◉ &nbsp;LADME <span style="font-weight:400">Explorer</span>
 </div>
-<span class="badge">PHARMACOLOGY · ORAL / SC / IV · v3.2.0</span>
+<span class="badge">PHARMACOLOGY · ORAL / SC / IV · v3.2.1</span>
 <div class="language-control" data-no-translate>
 <span id="languageLabel">Language / ภาษา</span>
 <div role="group" aria-labelledby="languageLabel">
@@ -1920,7 +1922,7 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 <span>time to highest amount</span>
 </div>
 </div>
-<section class="advanced-only exposure-section" aria-label="Advanced exposure analysis">
+<section class="dose-response-card" aria-labelledby="doseResponseHeading"><h3 id="doseResponseHeading">Explore dose and response</h3><p>Predict: if every dose were larger, would the response always increase by the same amount? Move the slider, then compare the dot and the curve.</p><label for="doseScale">Dose multiplier for this experiment <output id="doseScaleOut">1.00×</output></label><input type="range" id="doseScale" min="0" max="3" step="0.05" value="1"><p id="doseResult"></p><svg id="doseResponseChart" viewBox="0 0 400 240" role="img" aria-label="Hypothetical response versus dose multiplier at the selected time"></svg><p>Horizontal axis: multiplier applied to every scheduled dose. Vertical axis: hypothetical response, percent of maximum. The dot shows your selected multiplier at the current time.</p><p class="dose-note">This is a separate prediction: the original blood graph and simulation remain at their original doses. The model assumes linear pharmacokinetics, constant volume and an immediate reversible response to parent drug in blood. No delay, protein binding, metabolites, toxicity or individual differences are modelled. Numbers are invented, not prescribing guidance.</p><details class="advanced-only"><summary>Advanced · response model</summary><p>Scaled blood amount = current simulated blood amount × dose multiplier. Response (%) = 100 × amount / (50 teaching units + amount). The half-maximum amount is 50 units. This is an amount-based proxy for concentration under an assumed constant volume; the curve is dose versus response at the selected time, not a fitted clinical dose–response curve.</p></details></section><section class="advanced-only exposure-section" aria-label="Advanced exposure analysis">
 <h3>Advanced · total exposure</h3>
 <div class="metrics exposure-metrics">
 <div>
@@ -2186,7 +2188,7 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 public-domain dedication</a>. Images are embedded so this file works offline. Source links require internet access.</p>
 </details>
 <details class="card" id="debugPanel">
-<summary>Version & diagnostics · v3.2.0</summary>
+<summary>Version & diagnostics · v3.2.1</summary>
 <p>
 <b>Build:</b> <span id="buildInfo">
 </span>
@@ -2209,7 +2211,7 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 </pre>
 </details>
 </section>
-<footer>Version 3.2.0 · Build 20261120-live-classroom · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
+<footer>Version 3.2.1 · Build 20261130-dose-response · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
 </main>
 <div class="playback-dock">
 <div class="transport" role="region" aria-label="Simulation playback">
@@ -2639,7 +2641,8 @@ function render(){
   $('cursor').setAttribute('x2',x(time));
   $('point').setAttribute('cx',x(time));
   $('point').setAttribute('cy',y(s[2]));
-  renderStory()
+  renderStory();
+  renderDoseResponse();
 }
 $('play').onclick=()=>{
   if(time>=24){
@@ -3103,7 +3106,7 @@ function tick(ts){
 }
 requestAnimationFrame(tick);
 // Diagnostic instrumentation; does not alter the pharmacokinetic equations.
-const APP_VERSION='3.2.0', BUILD_ID='20261120-live-classroom', MODEL_VERSION='route-release-two-pool-profiles-v7';
+const APP_VERSION='3.2.1', BUILD_ID='20261130-dose-response', MODEL_VERSION='route-release-two-pool-profiles-v7';
 const debugEvents=[];
 function debugSnapshot(){
   const p=medicines[selectedMedicine],s=data[Math.min(2400,Math.round(time*100))];
@@ -3434,9 +3437,9 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
-  "LADME Route Explorer · v3.2.0": "สำรวจเส้นทางยา LADME · v3.2.0",
+  "LADME Route Explorer · v3.2.1": "สำรวจเส้นทางยา LADME · v3.2.1",
   "Explorer": "สำรวจเส้นทางยา",
-  "PHARMACOLOGY · ORAL / SC / IV · v3.2.0": "เภสัชวิทยา · กิน / SC / IV · v3.2.0",
+  "PHARMACOLOGY · ORAL / SC / IV · v3.2.1": "เภสัชวิทยา · กิน / SC / IV · v3.2.1",
   "AN INTERACTIVE PHARMACOLOGY LESSON": "บทเรียนเภสัชวิทยาแบบโต้ตอบ",
   "How does a medicine travel through the body?": "ยาเดินทางผ่านร่างกายอย่างไร?",
   "What happens after you take a medicine? Watch it enter the blood, move into tissues, change in the liver, and leave the body. Explore each step at your own pace.": "หลังจากรับยาแล้วเกิดอะไรขึ้น? ดูยาเข้าสู่เลือด กระจายไปยังเนื้อเยื่อ เปลี่ยนแปลงที่ตับ และออกจากร่างกาย สำรวจแต่ละขั้นตามจังหวะของคุณ",
@@ -3875,7 +3878,7 @@ const THAI_TEXT = Object.freeze({
   "Kidneys · SVG Repo": "ไต · SVG Repo",
   "CC0 1.0 public-domain dedication": "CC0 1.0 อุทิศให้เป็นสาธารณสมบัติ",
   ". Images are embedded so this file works offline. Source links require internet access.": "ฝังภาพไว้ให้ทำงานออฟไลน์ได้ ลิงก์อ้างอิงต้องใช้อินเทอร์เน็ต",
-  "Version & diagnostics · v3.2.0": "รุ่นและการตรวจสอบ · v3.2.0",
+  "Version & diagnostics · v3.2.1": "รุ่นและการตรวจสอบ · v3.2.1",
   "Build:": "บิลด์:",
   "Model:": "แบบจำลอง:",
   "Known limitation:": "ข้อจำกัดที่ทราบ:",
@@ -3884,7 +3887,7 @@ const THAI_TEXT = Object.freeze({
   "Download debug report": "ดาวน์โหลดรายงานตรวจสอบ",
   "Clear event history": "ล้างประวัติเหตุการณ์",
   "Session-only event history; no automatic uploads or persistent storage.": "ประวัติเหตุการณ์อยู่เฉพาะระหว่างใช้งาน ไม่มีอัปโหลดอัตโนมัติหรือเก็บถาวร",
-  "Version 3.2.0 · Build 20261120-live-classroom · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.2.0 · บิลด์ 20261120-live-classroom · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
+  "Version 3.2.1 · Build 20261130-dose-response · Educational simulation for introductory pharmacology. Not a dosing calculator.": "รุ่น 3.2.1 · บิลด์ 20261130-dose-response · แบบจำลองเพื่อเรียนเภสัชวิทยาเบื้องต้น ไม่ใช่เครื่องคำนวณขนาดยา",
   "▶ Start simulation": "▶ เริ่มจำลอง",
   "↺ Reset": "↺ เริ่มใหม่",
   "Speed": "ความเร็ว",
@@ -4327,7 +4330,20 @@ const THAI_TEXT = Object.freeze({
   "Learn together in class": "เรียนรู้ร่วมกันในชั้นเรียน",
   "Your teacher can open a live room. Join on your phone, make predictions, then compare explanations together.": "ครูเปิดห้องสดได้ ใช้โทรศัพท์เข้าร่วม คาดการณ์ แล้วเปรียบเทียบคำอธิบายร่วมกัน",
   "Open live classroom ↗": "เปิดห้องเรียนสด ↗",
-  "Opens separately so your current explorer stays here. Live sessions need the included classroom server.": "เปิดแยกจากตัวสำรวจปัจจุบัน ห้องเรียนสดต้องใช้เซิร์ฟเวอร์ห้องเรียนที่ให้มา"
+  "Opens separately so your current explorer stays here. Live sessions need the included classroom server.": "เปิดแยกจากตัวสำรวจปัจจุบัน ห้องเรียนสดต้องใช้เซิร์ฟเวอร์ห้องเรียนที่ให้มา",
+  "Explore dose and response": "สำรวจปริมาณยากับการตอบสนอง",
+  "Predict: if every dose were larger, would the response always increase by the same amount? Move the slider, then compare the dot and the curve.": "คาดการณ์: หากเพิ่มยาทุกครั้ง การตอบสนองจะเพิ่มในสัดส่วนเท่าเดิมเสมอหรือไม่? เลื่อนตัวเลื่อนแล้วเทียบจุดกับเส้นกราฟ",
+  "Dose multiplier for this experiment": "ตัวคูณปริมาณยาสำหรับการทดลองนี้",
+  "Horizontal axis: multiplier applied to every scheduled dose. Vertical axis: hypothetical response, percent of maximum. The dot shows your selected multiplier at the current time.": "แกนนอน: ตัวคูณที่ใช้กับยาทุกครั้งตามตาราง แกนตั้ง: การตอบสนองสมมติเป็นร้อยละของผลสูงสุด จุดแสดงตัวคูณที่เลือก ณ เวลาปัจจุบัน",
+  "This is a separate prediction: the original blood graph and simulation remain at their original doses. The model assumes linear pharmacokinetics, constant volume and an immediate reversible response to parent drug in blood. No delay, protein binding, metabolites, toxicity or individual differences are modelled. Numbers are invented, not prescribing guidance.": "นี่คือการคาดการณ์แยกต่างหาก กราฟเลือดและแบบจำลองเดิมยังใช้ปริมาณยาเดิม สมมติจลนศาสตร์เชิงเส้น ปริมาตรคงที่ และการตอบสนองต่อยาต้นแบบในเลือดทันทีแบบย้อนกลับได้ ไม่จำลองความล่าช้า การจับโปรตีน เมแทบอไลต์ พิษ หรือความแตกต่างระหว่างบุคคล ตัวเลขสมมติขึ้น ไม่ใช่คำแนะนำสั่งยา",
+  "Advanced · response model": "ขั้นสูง · แบบจำลองการตอบสนอง",
+  "Scaled blood amount = current simulated blood amount × dose multiplier. Response (%) = 100 × amount / (50 teaching units + amount). The half-maximum amount is 50 units. This is an amount-based proxy for concentration under an assumed constant volume; the curve is dose versus response at the selected time, not a fitted clinical dose–response curve.": "ปริมาณในเลือดที่ปรับ = ปริมาณเลือดปัจจุบัน × ตัวคูณยา การตอบสนอง (%) = 100 × ปริมาณ / (50 หน่วยสมมติ + ปริมาณ) ปริมาณที่ให้ผลครึ่งสูงสุดคือ 50 หน่วย ปริมาณใช้แทนความเข้มข้นภายใต้สมมติฐานปริมาตรคงที่ กราฟแสดงปริมาณยาเทียบผล ณ เวลาที่เลือก ไม่ใช่กราฟทางคลินิก",
+  "Hypothetical response versus dose multiplier at the selected time": "การตอบสนองสมมติเทียบตัวคูณปริมาณยาที่เวลาที่เลือก",
+  "Dose multiplier": "ตัวคูณปริมาณยา",
+  "Response (%)": "การตอบสนอง (%)",
+  "h · scaled blood amount:": "ชม. · ปริมาณเลือดที่ปรับ:",
+  "units · predicted response:": "หน่วย · การตอบสนองที่คาด:",
+  "No drug has reached blood at this time, so all dose multipliers give zero response here.": "ขณะนี้ยายังไม่ถึงเลือด ทุกตัวคูณจึงให้ผลเป็นศูนย์"
 });
 
 // Translate presentation nodes only. Keep controls, answers, identifiers and model data intact.
@@ -4451,6 +4467,19 @@ async function recordPageView(){
   finally{clearTimeout(timeout);}
 }
 if(document.body.nodeType===1&&window.location&&typeof fetch==='function')recordPageView();
+
+// Separate effect prediction; no mutation of the PK solver or dose schedule.
+function doseEffect(amount){return 100*amount/(50+amount)}
+function renderDoseResponse(){
+ const input=$('doseScale'); if(!input || !data)return;
+ const factor=+input.value, blood=data[Math.min(2400,Math.round(time*100))][2], amount=blood*factor, response=doseEffect(amount);
+ $('doseScaleOut').textContent=factor.toFixed(2)+'×';
+ $('doseResult').textContent='At '+time.toFixed(2)+' h · scaled blood amount: '+amount.toFixed(1)+' units · predicted response: '+response.toFixed(1)+'%.'+(blood<1e-10?' No drug has reached blood at this time, so all dose multipliers give zero response here.':'');
+ const X=v=>45+v/3*330,Y=v=>195-v/100*165;
+ const curve=Array.from({length:61},(_,i)=>{const v=i/20;return (i?'L':'M')+X(v).toFixed(2)+','+Y(doseEffect(blood*v)).toFixed(2)}).join(' ');
+ $('doseResponseChart').innerHTML=[0,50,100].map(v=>`<line x1="45" x2="375" y1="${Y(v)}" y2="${Y(v)}" stroke="#cad8d0"/><text x="40" y="${Y(v)+5}" text-anchor="end" font-size="16">${v}%</text>`).join('')+[0,1,2,3].map(v=>`<text x="${X(v)}" y="215" text-anchor="middle" font-size="16">${v}×</text>`).join('')+`<path d="${curve}" fill="none" stroke="#70448a" stroke-width="3"/><circle cx="${X(factor)}" cy="${Y(response)}" r="6" fill="#70448a"/><text x="48" y="16" font-size="15">Response (%)</text><text x="210" y="237" text-anchor="middle" font-size="15">Dose multiplier</text>`;
+}
+$('doseScale').addEventListener('input',renderDoseResponse);renderDoseResponse();
 </script>
 </body>
 </html>
