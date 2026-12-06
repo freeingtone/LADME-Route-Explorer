@@ -628,7 +628,12 @@
 </details>
 </section>
 <section id="panel-quiz" class="learning-panel lesson-panel" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
-<h2 id="quizHeading" tabindex="-1">LADME quiz</h2>
+<div class="quiz-levels" role="group" aria-label="Quiz level">
+<button id="quizLevelHigh" type="button" aria-pressed="true" aria-controls="quizHighSection">High school</button>
+<button id="quizLevelUndergraduate" type="button" aria-pressed="false" aria-controls="quizUndergraduateSection">Undergraduate</button>
+</div>
+<section id="quizHighSection" aria-labelledby="quizHeading">
+<h2 id="quizHeading" tabindex="-1">High-school LADME quiz</h2>
 <p class="learning-intro">Test what you learned about how medicines enter the body, travel through it, and produce effects. Answer all 10 questions to see your score and explanations.</p>
 <form id="ladmeQuiz" class="quiz-form">
 <p id="quizScore" class="quiz-score" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
@@ -736,6 +741,99 @@
 <button id="quizRetry" type="button" hidden>Try again</button>
 </div>
 </form>
+</section>
+<section id="quizUndergraduateSection" aria-labelledby="quizHeadingUndergraduate" hidden>
+<h2 id="quizHeadingUndergraduate" tabindex="-1">Undergraduate LADME quiz</h2>
+<p class="learning-intro">Apply pharmacokinetics and pharmacodynamics to 12 questions. Use the Simulation and Pharmacology tabs as references. Answer every question to see your score and explanations.</p>
+<form id="ladmeQuizUndergraduate" class="quiz-form">
+<p id="quizScoreUndergraduate" class="quiz-score" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+<fieldset class="quiz-question" data-correct="1">
+<legend>1. An oral formulation releases a drug more slowly. Assume the same dose, bioavailability and clearance under linear kinetics. What is most likely?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="0" required> <span>Higher peak concentration and earlier time to peak.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="1" required> <span>Lower peak concentration and later time to peak, with the same total AUC.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="2" required> <span>The same peak and time to peak, with a larger total AUC.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Slower input generally spreads exposure over more time. Total AUC from zero to infinity is unchanged because bioavailability, dose and clearance are fixed.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>2. The fraction absorbed from the gut stays the same, but more drug is metabolized in the liver before reaching systemic circulation. What happens to oral bioavailability?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="0" required> <span>It increases.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="1" required> <span>It stays the same.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="2" required> <span>It decreases.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Greater hepatic first-pass metabolism means a smaller fraction of the oral dose reaches systemic circulation as unchanged drug.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="60">
+<legend>3. The same drug has a total concentration AUC of 72 mg·h/L after a 100 mg oral dose and 60 mg·h/L after a 50 mg IV dose. Assuming linear kinetics and the same clearance, calculate absolute oral bioavailability.</legend>
+<label class="quiz-number" for="undergrad-3">Bioavailability (%)</label>
+<input class="quiz-number-input" id="undergrad-3" name="undergrad-3" type="number" min="0" step="any" required>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60%. The dose correction is essential because the oral and IV doses differ.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="4">
+<legend>4. After an 80 mg IV dose, the total concentration AUC is 20 mg·h/L. Under linear pharmacokinetics, what is the systemic clearance?</legend>
+<label class="quiz-number" for="undergrad-4">Clearance (L/h)</label>
+<input class="quiz-number-input" id="undergrad-4" name="undergrad-4" type="number" min="0" step="any" required>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>For an IV dose, clearance = dose ÷ total concentration AUC = 80 mg ÷ 20 mg·h/L = 4 L/h.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>5. In the Simulation, an oral formulation is still releasing drug at 24 hours. What is the main caveat when using its 0–24 h AUC ratio to estimate absolute bioavailability?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="0" required> <span>The time window can miss late exposure, especially from the oral dose.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="1" required> <span>AUC measures only the peak concentration.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="2" required> <span>Matching the two doses guarantees that all exposure is captured.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>AUC over a fixed window stops at 24 hours. If oral input is still ongoing, the oral and IV curves may miss different fractions of total exposure.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>6. In a simple oral model, release is fast and absorption is slower than elimination. What can control the terminal slope of the blood concentration curve?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="0" required> <span>Only the intrinsic elimination rate.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="1" required> <span>The slow absorption rate.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="2" required> <span>Only the administered dose.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>In flip-flop kinetics, slow absorption can dominate the terminal slope after oral dosing. The apparent terminal half-life can therefore reflect absorption.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>7. With repeated identical doses in a linear model, why can the second peak exceed the first?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="0" required> <span>The second dose necessarily has higher bioavailability.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="1" required> <span>The first dose permanently stops metabolism.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="2" required> <span>Drug remaining from the first dose adds to the contribution from the second.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Linear kinetics allow contributions from the two doses to add at the same time. Residual drug from earlier doses can lead to accumulation.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>8. While net movement into tissue is occurring, drug also appears in urine. Which interpretation is correct?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="0" required> <span>Distribution and excretion can occur at the same time.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="1" required> <span>Excretion can begin only after distribution is complete.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="2" required> <span>Drug in urine shows that tissue distribution has stopped.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>LADME processes overlap. Blood can exchange drug with tissues while the kidneys excrete drug into urine.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>9. In the receptor model, two agonists both occupy nearly all receptors at high concentrations. One produces a lower maximal response. What best explains this?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="0" required> <span>The lower-response agonist occupies more receptors.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="1" required> <span>The lower-response agonist has lower efficacy in this system.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="2" required> <span>Receptor occupancy and response must always be equal.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>A partial agonist can occupy nearly all receptors and still produce a lower maximum than a full agonist in the same system.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>10. What does a reversible competitive antagonist do to the agonist concentration–response curve in the explorer’s equilibrium model?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="0" required> <span>It shifts the curve to the left.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="1" required> <span>It lowers the attainable maximum even with enough agonist.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="2" required> <span>It shifts the curve to the right while preserving the attainable maximum.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>More agonist is needed to achieve the same response because the two ligands compete. In this reversible model, sufficient agonist can still approach the original maximum.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>11. The Simulation reports 60% intended effect and 20% unwanted effect. How should these percentages be read?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="0" required> <span>Each percentage is relative to that effect’s own modeled maximum.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="1" required> <span>They are the percentages of patients experiencing each effect.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="2" required> <span>Subtracting the percentages measures clinical benefit.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>The curves are normalized to separate maxima. Their percentages describe modeled responses on different scales.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>12. True or false: Two routes with the same total concentration AUC must also have the same peak concentration and time to peak.</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-12" value="0" required> <span>True</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-12" value="1" required> <span>False</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>False. AUC measures total exposure, so curves with different shapes, heights and peak times can have the same area.</span></p>
+</fieldset>
+<div class="quiz-actions">
+<button id="quizSubmitUndergraduate" type="submit" class="primary">Check answers</button>
+<button id="quizRetryUndergraduate" type="button" hidden>Try again</button>
+</div>
+</form>
+</section>
 </section>
 <footer>Version 3.2.2 · Build 20261130-side-effects · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
 </main>

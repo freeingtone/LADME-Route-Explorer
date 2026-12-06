@@ -1590,6 +1590,9 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 
 .dose-response-card{margin:24px 0;padding:20px;background:#f7f2fa;border:1px solid #9c82aa;border-radius:14px}.dose-response-card label{display:block;font-weight:700}.dose-response-card input{width:100%;min-height:44px}.dose-response-card svg{width:100%;height:auto;display:block;max-width:640px}.dose-response-card .dose-note{font-size:15px}.dose-response-card summary{min-height:44px;padding:10px 0;cursor:pointer}@media(max-width:390px){.dose-response-card{padding:10px}.dose-response-card svg text{font-size:18px}}
 
+.quiz-levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.quiz-levels button{min-height:44px}
+.quiz-levels button[aria-pressed=true]{background:#e0f1eb;border-color:var(--teal)}
 .quiz-form{max-width:780px}
 .quiz-question{
   min-width:0;
@@ -1608,6 +1611,17 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
   padding:4px;
 }
 .quiz-choice input{flex:none;margin:0;accent-color:var(--teal)}
+.quiz-number{display:block;margin-bottom:4px;font-size:.9rem}
+.quiz-number-input{
+  font:inherit;
+  color:inherit;
+  width:12rem;
+  max-width:100%;
+  min-height:44px;
+  padding:8px;
+  border:1px solid #6a827a;
+  border-radius:8px;
+}
 .quiz-order{padding-inline-start:1.5rem;margin:0}
 .quiz-order li{margin-block:8px}
 .quiz-order label{display:block;font-size:.9rem}
@@ -1622,7 +1636,7 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 .quiz-actions button{min-height:44px}
 .quiz-score{font-size:1.15rem;font-weight:750;color:#183c43}
 .quiz-score:empty{margin:0}
-#quizHeading,.quiz-score,.quiz-question input,.quiz-question select{
+#quizHeading,#quizHeadingUndergraduate,.quiz-score,.quiz-question input,.quiz-question select{
   scroll-margin-top:calc(var(--learning-tabs-height,116px) + 12px)
 }
 </style>
@@ -2249,7 +2263,12 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 </details>
 </section>
 <section id="panel-quiz" class="learning-panel lesson-panel" role="tabpanel" aria-labelledby="tab-quiz" tabindex="0" hidden>
-<h2 id="quizHeading" tabindex="-1">LADME quiz</h2>
+<div class="quiz-levels" role="group" aria-label="Quiz level">
+<button id="quizLevelHigh" type="button" aria-pressed="true" aria-controls="quizHighSection">High school</button>
+<button id="quizLevelUndergraduate" type="button" aria-pressed="false" aria-controls="quizUndergraduateSection">Undergraduate</button>
+</div>
+<section id="quizHighSection" aria-labelledby="quizHeading">
+<h2 id="quizHeading" tabindex="-1">High-school LADME quiz</h2>
 <p class="learning-intro">Test what you learned about how medicines enter the body, travel through it, and produce effects. Answer all 10 questions to see your score and explanations.</p>
 <form id="ladmeQuiz" class="quiz-form">
 <p id="quizScore" class="quiz-score" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
@@ -2357,6 +2376,99 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 <button id="quizRetry" type="button" hidden>Try again</button>
 </div>
 </form>
+</section>
+<section id="quizUndergraduateSection" aria-labelledby="quizHeadingUndergraduate" hidden>
+<h2 id="quizHeadingUndergraduate" tabindex="-1">Undergraduate LADME quiz</h2>
+<p class="learning-intro">Apply pharmacokinetics and pharmacodynamics to 12 questions. Use the Simulation and Pharmacology tabs as references. Answer every question to see your score and explanations.</p>
+<form id="ladmeQuizUndergraduate" class="quiz-form">
+<p id="quizScoreUndergraduate" class="quiz-score" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+<fieldset class="quiz-question" data-correct="1">
+<legend>1. An oral formulation releases a drug more slowly. Assume the same dose, bioavailability and clearance under linear kinetics. What is most likely?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="0" required> <span>Higher peak concentration and earlier time to peak.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="1" required> <span>Lower peak concentration and later time to peak, with the same total AUC.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-1" value="2" required> <span>The same peak and time to peak, with a larger total AUC.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Slower input generally spreads exposure over more time. Total AUC from zero to infinity is unchanged because bioavailability, dose and clearance are fixed.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>2. The fraction absorbed from the gut stays the same, but more drug is metabolized in the liver before reaching systemic circulation. What happens to oral bioavailability?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="0" required> <span>It increases.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="1" required> <span>It stays the same.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-2" value="2" required> <span>It decreases.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Greater hepatic first-pass metabolism means a smaller fraction of the oral dose reaches systemic circulation as unchanged drug.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="60">
+<legend>3. The same drug has a total concentration AUC of 72 mg·h/L after a 100 mg oral dose and 60 mg·h/L after a 50 mg IV dose. Assuming linear kinetics and the same clearance, calculate absolute oral bioavailability.</legend>
+<label class="quiz-number" for="undergrad-3">Bioavailability (%)</label>
+<input class="quiz-number-input" id="undergrad-3" name="undergrad-3" type="number" min="0" step="any" required>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60%. The dose correction is essential because the oral and IV doses differ.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="4">
+<legend>4. After an 80 mg IV dose, the total concentration AUC is 20 mg·h/L. Under linear pharmacokinetics, what is the systemic clearance?</legend>
+<label class="quiz-number" for="undergrad-4">Clearance (L/h)</label>
+<input class="quiz-number-input" id="undergrad-4" name="undergrad-4" type="number" min="0" step="any" required>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>For an IV dose, clearance = dose ÷ total concentration AUC = 80 mg ÷ 20 mg·h/L = 4 L/h.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>5. In the Simulation, an oral formulation is still releasing drug at 24 hours. What is the main caveat when using its 0–24 h AUC ratio to estimate absolute bioavailability?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="0" required> <span>The time window can miss late exposure, especially from the oral dose.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="1" required> <span>AUC measures only the peak concentration.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-5" value="2" required> <span>Matching the two doses guarantees that all exposure is captured.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>AUC over a fixed window stops at 24 hours. If oral input is still ongoing, the oral and IV curves may miss different fractions of total exposure.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>6. In a simple oral model, release is fast and absorption is slower than elimination. What can control the terminal slope of the blood concentration curve?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="0" required> <span>Only the intrinsic elimination rate.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="1" required> <span>The slow absorption rate.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-6" value="2" required> <span>Only the administered dose.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>In flip-flop kinetics, slow absorption can dominate the terminal slope after oral dosing. The apparent terminal half-life can therefore reflect absorption.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>7. With repeated identical doses in a linear model, why can the second peak exceed the first?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="0" required> <span>The second dose necessarily has higher bioavailability.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="1" required> <span>The first dose permanently stops metabolism.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-7" value="2" required> <span>Drug remaining from the first dose adds to the contribution from the second.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>Linear kinetics allow contributions from the two doses to add at the same time. Residual drug from earlier doses can lead to accumulation.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>8. While net movement into tissue is occurring, drug also appears in urine. Which interpretation is correct?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="0" required> <span>Distribution and excretion can occur at the same time.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="1" required> <span>Excretion can begin only after distribution is complete.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-8" value="2" required> <span>Drug in urine shows that tissue distribution has stopped.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>LADME processes overlap. Blood can exchange drug with tissues while the kidneys excrete drug into urine.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>9. In the receptor model, two agonists both occupy nearly all receptors at high concentrations. One produces a lower maximal response. What best explains this?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="0" required> <span>The lower-response agonist occupies more receptors.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="1" required> <span>The lower-response agonist has lower efficacy in this system.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-9" value="2" required> <span>Receptor occupancy and response must always be equal.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>A partial agonist can occupy nearly all receptors and still produce a lower maximum than a full agonist in the same system.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="2">
+<legend>10. What does a reversible competitive antagonist do to the agonist concentration–response curve in the explorer’s equilibrium model?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="0" required> <span>It shifts the curve to the left.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="1" required> <span>It lowers the attainable maximum even with enough agonist.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-10" value="2" required> <span>It shifts the curve to the right while preserving the attainable maximum.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>More agonist is needed to achieve the same response because the two ligands compete. In this reversible model, sufficient agonist can still approach the original maximum.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="0">
+<legend>11. The Simulation reports 60% intended effect and 20% unwanted effect. How should these percentages be read?</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="0" required> <span>Each percentage is relative to that effect’s own modeled maximum.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="1" required> <span>They are the percentages of patients experiencing each effect.</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-11" value="2" required> <span>Subtracting the percentages measures clinical benefit.</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>The curves are normalized to separate maxima. Their percentages describe modeled responses on different scales.</span></p>
+</fieldset>
+<fieldset class="quiz-question" data-correct="1">
+<legend>12. True or false: Two routes with the same total concentration AUC must also have the same peak concentration and time to peak.</legend>
+<label class="quiz-choice"><input type="radio" name="undergrad-12" value="0" required> <span>True</span></label>
+<label class="quiz-choice"><input type="radio" name="undergrad-12" value="1" required> <span>False</span></label>
+<p class="quiz-feedback" hidden><strong class="quiz-verdict"></strong> <span>False. AUC measures total exposure, so curves with different shapes, heights and peak times can have the same area.</span></p>
+</fieldset>
+<div class="quiz-actions">
+<button id="quizSubmitUndergraduate" type="submit" class="primary">Check answers</button>
+<button id="quizRetryUndergraduate" type="button" hidden>Try again</button>
+</div>
+</form>
+</section>
 </section>
 <footer>Version 3.2.2 · Build 20261130-side-effects · Educational simulation for introductory pharmacology. Not a dosing calculator.</footer>
 </main>
@@ -3584,7 +3696,65 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
-  "LADME quiz": "แบบทดสอบ LADME",
+  "High school": "มัธยมศึกษา",
+  "Undergraduate": "ปริญญาตรี",
+  "Quiz level": "ระดับแบบทดสอบ",
+  "High-school LADME quiz": "แบบทดสอบ LADME ระดับมัธยมศึกษา",
+  "Undergraduate LADME quiz": "แบบทดสอบ LADME ระดับปริญญาตรี",
+  "Apply pharmacokinetics and pharmacodynamics to 12 questions. Use the Simulation and Pharmacology tabs as references. Answer every question to see your score and explanations.": "ประยุกต์ใช้เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในคำถาม 12 ข้อ ใช้แท็บแบบจำลองและเภสัชวิทยาเป็นแหล่งอ้างอิง ตอบให้ครบเพื่อดูคะแนนและคำอธิบาย",
+  "An oral formulation releases a drug more slowly. Assume the same dose, bioavailability and clearance under linear kinetics. What is most likely?": "รูปแบบยารับประทานปลดปล่อยตัวยาช้าลง โดยขนาดยา ชีวปริมาณออกฤทธิ์ และค่าการกำจัดยาเท่าเดิมภายใต้จลนศาสตร์เชิงเส้น ผลใดมีแนวโน้มเกิดขึ้นมากที่สุด?",
+  "Higher peak concentration and earlier time to peak.": "ความเข้มข้นสูงสุดเพิ่มขึ้นและถึงจุดสูงสุดเร็วขึ้น",
+  "Lower peak concentration and later time to peak, with the same total AUC.": "ความเข้มข้นสูงสุดลดลงและถึงจุดสูงสุดช้าลง โดย AUC รวมเท่าเดิม",
+  "The same peak and time to peak, with a larger total AUC.": "ความเข้มข้นสูงสุดและเวลาที่ถึงจุดสูงสุดเท่าเดิม โดย AUC รวมเพิ่มขึ้น",
+  "Slower input generally spreads exposure over more time. Total AUC from zero to infinity is unchanged because bioavailability, dose and clearance are fixed.": "การนำยาเข้าสู่กระแสเลือดช้าลงมักทำให้การสัมผัสยากระจายออกไปตามเวลา AUC รวมตั้งแต่ศูนย์ถึงอนันต์เท่าเดิม เพราะชีวปริมาณออกฤทธิ์ ขนาดยา และค่าการกำจัดยาคงที่",
+  "The fraction absorbed from the gut stays the same, but more drug is metabolized in the liver before reaching systemic circulation. What happens to oral bioavailability?": "สัดส่วนยาที่ดูดซึมจากทางเดินอาหารคงเดิม แต่ตับเปลี่ยนแปลงยามากขึ้นก่อนยาเข้าสู่ระบบไหลเวียนเลือดทั่วร่างกาย ชีวปริมาณออกฤทธิ์ทางปากจะเปลี่ยนอย่างไร?",
+  "It increases.": "เพิ่มขึ้น",
+  "It stays the same.": "เท่าเดิม",
+  "It decreases.": "ลดลง",
+  "Greater hepatic first-pass metabolism means a smaller fraction of the oral dose reaches systemic circulation as unchanged drug.": "เมื่อการเปลี่ยนแปลงยาที่ตับในรอบแรกเพิ่มขึ้น สัดส่วนของยาที่เข้าสู่ระบบไหลเวียนเลือดทั่วร่างกายในรูปเดิมจะลดลง",
+  "The same drug has a total concentration AUC of 72 mg·h/L after a 100 mg oral dose and 60 mg·h/L after a 50 mg IV dose. Assuming linear kinetics and the same clearance, calculate absolute oral bioavailability.": "ยาชนิดเดียวกันมี AUC รวมของความเข้มข้น 72 mg·h/L หลังรับประทาน 100 mg และ 60 mg·h/L หลังฉีดเข้าหลอดเลือดดำ 50 mg สมมติว่าจลนศาสตร์เป็นเชิงเส้นและค่าการกำจัดยาเท่ากัน จงคำนวณชีวปริมาณออกฤทธิ์สัมบูรณ์ทางปาก",
+  "Bioavailability (%)": "ชีวปริมาณออกฤทธิ์ (%)",
+  "F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60%. The dose correction is essential because the oral and IV doses differ.": "F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60% ต้องปรับตามขนาดยา เพราะขนาดยารับประทานและฉีดเข้าหลอดเลือดดำต่างกัน",
+  "After an 80 mg IV dose, the total concentration AUC is 20 mg·h/L. Under linear pharmacokinetics, what is the systemic clearance?": "หลังฉีดยา 80 mg เข้าหลอดเลือดดำ AUC รวมของความเข้มข้นเท่ากับ 20 mg·h/L หากเภสัชจลนศาสตร์เป็นเชิงเส้น ค่าการกำจัดยาออกจากระบบไหลเวียนเลือดเท่ากับเท่าใด?",
+  "Clearance (L/h)": "ค่าการกำจัดยา (L/h)",
+  "For an IV dose, clearance = dose ÷ total concentration AUC = 80 mg ÷ 20 mg·h/L = 4 L/h.": "สำหรับการฉีดเข้าหลอดเลือดดำ ค่าการกำจัดยา = ขนาดยา ÷ AUC รวมของความเข้มข้น = 80 mg ÷ 20 mg·h/L = 4 L/h",
+  "In the Simulation, an oral formulation is still releasing drug at 24 hours. What is the main caveat when using its 0–24 h AUC ratio to estimate absolute bioavailability?": "ในแบบจำลอง ยารับประทานยังปลดปล่อยตัวยาอยู่ที่ 24 ชั่วโมง ข้อจำกัดหลักของการใช้อัตราส่วน AUC ช่วง 0–24 ชั่วโมงเพื่อประมาณชีวปริมาณออกฤทธิ์สัมบูรณ์คืออะไร?",
+  "The time window can miss late exposure, especially from the oral dose.": "ช่วงเวลานี้อาจไม่ครอบคลุมการสัมผัสยาในช่วงหลัง โดยเฉพาะจากยารับประทาน",
+  "AUC measures only the peak concentration.": "AUC วัดเฉพาะความเข้มข้นสูงสุด",
+  "Matching the two doses guarantees that all exposure is captured.": "การใช้ขนาดยาเท่ากันรับประกันว่าจะวัดการสัมผัสยาได้ครบทั้งหมด",
+  "AUC over a fixed window stops at 24 hours. If oral input is still ongoing, the oral and IV curves may miss different fractions of total exposure.": "AUC ในช่วงเวลาที่กำหนดสิ้นสุดที่ 24 ชั่วโมง หากยายังเข้าสู่กระแสเลือดหลังรับประทาน สัดส่วนการสัมผัสยาที่ตกหล่นจากกราฟของสองวิธีให้ยาอาจต่างกัน",
+  "In a simple oral model, release is fast and absorption is slower than elimination. What can control the terminal slope of the blood concentration curve?": "ในแบบจำลองยารับประทานอย่างง่าย การปลดปล่อยยาเร็วและการดูดซึมช้ากว่าการกำจัดยา กระบวนการใดอาจกำหนดความชันช่วงท้ายของกราฟความเข้มข้นยาในเลือด?",
+  "Only the intrinsic elimination rate.": "เฉพาะอัตราการกำจัดยาที่แท้จริง",
+  "The slow absorption rate.": "อัตราการดูดซึมที่ช้า",
+  "Only the administered dose.": "เฉพาะขนาดยาที่ให้",
+  "In flip-flop kinetics, slow absorption can dominate the terminal slope after oral dosing. The apparent terminal half-life can therefore reflect absorption.": "ในจลนศาสตร์แบบ flip-flop การดูดซึมที่ช้าอาจกำหนดความชันช่วงท้ายหลังให้ยาทางปาก ดังนั้นครึ่งชีวิตช่วงท้ายที่สังเกตได้อาจสะท้อนการดูดซึม",
+  "With repeated identical doses in a linear model, why can the second peak exceed the first?": "ในแบบจำลองเชิงเส้น เมื่อให้ยาขนาดเท่ากันซ้ำ ทำไมระดับยาสูงสุดครั้งที่สองจึงอาจสูงกว่าครั้งแรก?",
+  "The second dose necessarily has higher bioavailability.": "ยาครั้งที่สองมีชีวปริมาณออกฤทธิ์สูงขึ้นเสมอ",
+  "The first dose permanently stops metabolism.": "ยาครั้งแรกหยุดกระบวนการเปลี่ยนแปลงยาอย่างถาวร",
+  "Drug remaining from the first dose adds to the contribution from the second.": "ยาที่เหลือจากครั้งแรกสมทบกับยาจากครั้งที่สอง",
+  "Linear kinetics allow contributions from the two doses to add at the same time. Residual drug from earlier doses can lead to accumulation.": "ในจลนศาสตร์เชิงเส้น ปริมาณยาจากทั้งสองครั้ง ณ เวลาเดียวกันสามารถนำมารวมกันได้ ยาที่เหลือจากครั้งก่อนจึงอาจทำให้เกิดการสะสม",
+  "While net movement into tissue is occurring, drug also appears in urine. Which interpretation is correct?": "ขณะที่ตัวยาเคลื่อนเข้าสู่เนื้อเยื่อสุทธิ พบตัวยาในปัสสาวะด้วย ข้อใดอธิบายได้ถูกต้อง?",
+  "Distribution and excretion can occur at the same time.": "การกระจายยาและการขับยาออกเกิดพร้อมกันได้",
+  "Excretion can begin only after distribution is complete.": "การขับยาออกจะเริ่มได้เมื่อการกระจายยาสิ้นสุดแล้วเท่านั้น",
+  "Drug in urine shows that tissue distribution has stopped.": "การพบยาในปัสสาวะแสดงว่าการกระจายยาเข้าสู่เนื้อเยื่อหยุดแล้ว",
+  "LADME processes overlap. Blood can exchange drug with tissues while the kidneys excrete drug into urine.": "กระบวนการ LADME เกิดซ้อนกันได้ เลือดสามารถแลกเปลี่ยนตัวยากับเนื้อเยื่อขณะที่ไตขับยาออกทางปัสสาวะ",
+  "In the receptor model, two agonists both occupy nearly all receptors at high concentrations. One produces a lower maximal response. What best explains this?": "ในแบบจำลองตัวรับ ที่ความเข้มข้นสูง สารกระตุ้นตัวรับสองชนิดจับตัวรับเกือบทั้งหมด แต่ชนิดหนึ่งให้การตอบสนองสูงสุดต่ำกว่า ข้อใดอธิบายได้ดีที่สุด?",
+  "The lower-response agonist occupies more receptors.": "สารที่ให้การตอบสนองต่ำกว่าจับตัวรับได้มากกว่า",
+  "The lower-response agonist has lower efficacy in this system.": "สารที่ให้การตอบสนองต่ำกว่ามีความสามารถในการกระตุ้นตัวรับต่ำกว่าในระบบนี้",
+  "Receptor occupancy and response must always be equal.": "สัดส่วนตัวรับที่ถูกจับและระดับการตอบสนองต้องเท่ากันเสมอ",
+  "A partial agonist can occupy nearly all receptors and still produce a lower maximum than a full agonist in the same system.": "สารกระตุ้นตัวรับบางส่วนสามารถจับตัวรับได้เกือบทั้งหมด แต่ยังให้การตอบสนองสูงสุดต่ำกว่าสารกระตุ้นตัวรับเต็มที่ในระบบเดียวกัน",
+  "What does a reversible competitive antagonist do to the agonist concentration–response curve in the explorer’s equilibrium model?": "ในแบบจำลองสมดุลของเว็บนี้ สารต้านฤทธิ์แบบแข่งขันที่จับแบบผันกลับได้ส่งผลต่อกราฟความเข้มข้น–การตอบสนองของสารกระตุ้นอย่างไร?",
+  "It shifts the curve to the left.": "เลื่อนกราฟไปทางซ้าย",
+  "It lowers the attainable maximum even with enough agonist.": "ลดการตอบสนองสูงสุดที่ทำได้ แม้เพิ่มสารกระตุ้นจนเพียงพอ",
+  "It shifts the curve to the right while preserving the attainable maximum.": "เลื่อนกราฟไปทางขวา โดยยังให้การตอบสนองสูงสุดเท่าเดิมได้",
+  "More agonist is needed to achieve the same response because the two ligands compete. In this reversible model, sufficient agonist can still approach the original maximum.": "ต้องใช้สารกระตุ้นมากขึ้นเพื่อให้ได้การตอบสนองเดิม เพราะสารทั้งสองแย่งจับตัวรับ ในแบบจำลองที่การจับผันกลับได้ การเพิ่มสารกระตุ้นจนเพียงพอยังทำให้การตอบสนองเข้าใกล้ค่าสูงสุดเดิมได้",
+  "The Simulation reports 60% intended effect and 20% unwanted effect. How should these percentages be read?": "แบบจำลองรายงานผลที่ต้องการ 60% และผลที่ไม่ต้องการ 20% ควรอ่านค่าร้อยละเหล่านี้อย่างไร?",
+  "Each percentage is relative to that effect’s own modeled maximum.": "แต่ละร้อยละคิดเทียบกับค่าสูงสุดของผลชนิดนั้นในแบบจำลอง",
+  "They are the percentages of patients experiencing each effect.": "เป็นร้อยละของผู้ป่วยที่เกิดผลแต่ละชนิด",
+  "Subtracting the percentages measures clinical benefit.": "นำค่าร้อยละมาลบกันเพื่อวัดประโยชน์ทางคลินิกได้",
+  "The curves are normalized to separate maxima. Their percentages describe modeled responses on different scales.": "กราฟแต่ละเส้นคิดเทียบกับค่าสูงสุดของตัวเอง ร้อยละจึงแสดงการตอบสนองในแบบจำลองบนคนละมาตราส่วน",
+  "True or false: Two routes with the same total concentration AUC must also have the same peak concentration and time to peak.": "ถูกหรือผิด: วิธีให้ยาสองวิธีที่มี AUC รวมของความเข้มข้นเท่ากัน ต้องมีความเข้มข้นสูงสุดและเวลาที่ถึงจุดสูงสุดเท่ากันด้วย",
+  "False. AUC measures total exposure, so curves with different shapes, heights and peak times can have the same area.": "ผิด AUC วัดการสัมผัสยารวม กราฟที่มีรูปร่าง ความสูง และเวลาที่ถึงจุดสูงสุดต่างกันจึงอาจมีพื้นที่ใต้กราฟเท่ากัน",
   "Test what you learned about how medicines enter the body, travel through it, and produce effects. Answer all 10 questions to see your score and explanations.": "ทบทวนว่ายาเข้าสู่ร่างกาย เดินทาง และออกฤทธิ์อย่างไร ตอบให้ครบ 10 ข้อเพื่อดูคะแนนและคำอธิบาย",
   "A swallowed tablet breaks apart and releases its active ingredient. Which LADME stage is this?": "ยาเม็ดที่กลืนลงไปแตกตัวและปลดปล่อยตัวยาสำคัญ เป็นขั้นตอนใดของ LADME?",
   "Liberation": "การปลดปล่อยยา",
@@ -4638,46 +4808,66 @@ if(document.body.nodeType===1){
   });
 }
 
-// The quiz is graded in the browser and keeps answers for the current page only.
-const ladmeQuiz = $('ladmeQuiz');
-ladmeQuiz.addEventListener('submit', event => {
-  event.preventDefault();
-  if ($('quizSubmit').disabled || !ladmeQuiz.reportValidity()) return;
+// Each quiz is graded in the browser and retains its own attempt for the current page.
+function setupQuiz(suffix) {
+  const form = $('ladmeQuiz' + suffix);
+  const scoreOutput = $('quizScore' + suffix);
+  const submit = $('quizSubmit' + suffix);
+  const retry = $('quizRetry' + suffix);
 
-  const answers = new FormData(ladmeQuiz);
-  const questions = ladmeQuiz.querySelectorAll('.quiz-question');
-  let score = 0;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (submit.disabled || !form.reportValidity()) return;
 
-  for (const question of questions) {
-    const controls = question.querySelectorAll('select, input:checked');
-    const answer = Array.from(controls, control => answers.get(control.name)).join(',');
-    const correct = answer === question.dataset.correct;
-    if (correct) score += 1;
+    const questions = form.querySelectorAll('.quiz-question');
+    let score = 0;
 
-    question.querySelector('.quiz-verdict').textContent = correct ? 'Correct.' : 'Incorrect.';
-    question.querySelector('.quiz-feedback').hidden = false;
-    question.disabled = true;
-  }
+    for (const question of questions) {
+      const controls = question.querySelectorAll('select, input:checked, input[type="number"]');
+      const answer = Array.from(controls, control =>
+        control.type === 'number' ? control.valueAsNumber : control.value
+      ).join(',');
+      const correct = answer === question.dataset.correct;
+      if (correct) score += 1;
 
-  $('quizScore').textContent = `Your score: ${score} / ${questions.length}`;
-  $('quizSubmit').disabled = true;
-  $('quizSubmit').hidden = true;
-  $('quizRetry').hidden = false;
-  $('quizScore').focus();
-});
+      question.querySelector('.quiz-verdict').textContent = correct ? 'Correct.' : 'Incorrect.';
+      question.querySelector('.quiz-feedback').hidden = false;
+      question.disabled = true;
+    }
 
-$('quizRetry').addEventListener('click', () => {
-  ladmeQuiz.reset();
-  for (const question of ladmeQuiz.querySelectorAll('.quiz-question')) {
-    question.disabled = false;
-    question.querySelector('.quiz-feedback').hidden = true;
-  }
-  $('quizScore').textContent = '';
-  $('quizSubmit').disabled = false;
-  $('quizSubmit').hidden = false;
-  $('quizRetry').hidden = true;
-  $('quizHeading').focus();
-});
+    scoreOutput.textContent = `Your score: ${score} / ${questions.length}`;
+    submit.disabled = true;
+    submit.hidden = true;
+    retry.hidden = false;
+    scoreOutput.focus();
+  });
+
+  retry.addEventListener('click', () => {
+    form.reset();
+    for (const question of form.querySelectorAll('.quiz-question')) {
+      question.disabled = false;
+      question.querySelector('.quiz-feedback').hidden = true;
+    }
+    scoreOutput.textContent = '';
+    submit.disabled = false;
+    submit.hidden = false;
+    retry.hidden = true;
+    $('quizHeading' + suffix).focus();
+  });
+}
+
+const quizLevels = ['High', 'Undergraduate'];
+for (const level of quizLevels) {
+  $('quizLevel' + level).addEventListener('click', () => {
+    for (const option of quizLevels) {
+      const selected = option === level;
+      $('quizLevel' + option).setAttribute('aria-pressed', String(selected));
+      $('quiz' + option + 'Section').hidden = !selected;
+    }
+  });
+}
+setupQuiz('');
+setupQuiz('Undergraduate');
 
 // Plain-language reason for a failed counter request. Every message starts with
 // "Counter unavailable" and states that the lesson is unaffected.
