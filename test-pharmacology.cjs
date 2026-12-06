@@ -18,7 +18,14 @@ for(const a of [0,1,50,1000])for(const b of [0,50,500])for(const kd of [5,50,200
 run('setSimulationTime(7);setPlaying(true)');const saved=run('JSON.stringify({time,playing,currentRoute,selectedMedicine,par:params(),schedule:doseTimes()})');
 run("showLearningTab('pharmacology')");els.pdBlocked.onclick();assert(els.pdResponse.textContent.includes('25.0%'));els.pdAlone.onclick();assert(els.pdResponse.textContent.includes('0.0%'));els.pdPartial.onclick();assert(els.pdResponse.textContent.includes('20.0%'));els.pdRescue.onclick();
 assert.equal(run('JSON.stringify({time,playing,currentRoute,selectedMedicine,par:params(),schedule:doseTimes()})'),saved);
-run("learningTabKey({key:'End',preventDefault(){}},'pharmacology')");assert.equal(run('learningTab'),'simulation');run("learningTabKey({key:'ArrowRight',preventDefault(){}},'simulation')");assert.equal(run('learningTab'),'anatomy');run("learningTabKey({key:'ArrowLeft',preventDefault(){}},'simulation')");assert.equal(run('learningTab'),'pharmacology');
+run("learningTabKey({key:'End',preventDefault(){}},'pharmacology')");
+assert.equal(run('learningTab'),'quiz');
+run("learningTabKey({key:'ArrowRight',preventDefault(){}},'quiz')");
+assert.equal(run('learningTab'),'anatomy');
+run("learningTabKey({key:'ArrowLeft',preventDefault(){}},'quiz')");
+assert.equal(run('learningTab'),'simulation');
+run("learningTabKey({key:'ArrowLeft',preventDefault(){}},'simulation')");
+assert.equal(run('learningTab'),'pharmacology');
 els.pdAdvanced.checked=true;els.pdAdvanced.onchange();assert(els.advancedMode.checked);els.advancedMode.checked=false;run('applyLearnerMode()');assert(!els.pdAdvanced.checked);
 els.pdAnswerActive.onclick();assert(els.pdFeedback.textContent.startsWith('Not yet'));els.pdAnswerBlocked.onclick();assert(els.pdFeedback.textContent.startsWith('Correct'));
-console.log('PASS: receptor equilibrium, bounded response, partial efficacy, competitive shift and rescue, presets, four-tab keyboard navigation, PK state preservation, shared mode and quiz.');
+console.log('PASS: receptor equilibrium, bounded response, partial efficacy, competitive shift and rescue, presets, five-tab keyboard navigation, PK state preservation, shared mode and quiz.');

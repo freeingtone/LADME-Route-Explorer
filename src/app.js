@@ -991,7 +991,7 @@ refreshDebug();
 
 
 // ===== Independent learning interface: no changes to the PK engine above =====
-const LEARNING_TABS = ['anatomy', 'journey', 'pharmacology', 'simulation'];
+const LEARNING_TABS = ['anatomy', 'journey', 'pharmacology', 'simulation', 'quiz'];
 let learningTab = 'simulation';
 let anatomySelection = 'mouth';
 let journeySelection = 'oral';
@@ -1203,6 +1203,50 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
+  "LADME quiz": "แบบทดสอบ LADME",
+  "Test what you learned about how medicines enter the body, travel through it, and produce effects. Answer all 10 questions to see your score and explanations.": "ทบทวนว่ายาเข้าสู่ร่างกาย เดินทาง และออกฤทธิ์อย่างไร ตอบให้ครบ 10 ข้อเพื่อดูคะแนนและคำอธิบาย",
+  "A swallowed tablet breaks apart and releases its active ingredient. Which LADME stage is this?": "ยาเม็ดที่กลืนลงไปแตกตัวและปลดปล่อยตัวยาสำคัญ เป็นขั้นตอนใดของ LADME?",
+  "Liberation": "การปลดปล่อยยา",
+  "Liberation is the release of the active ingredient from its dosage form.": "การปลดปล่อยยาคือการที่ตัวยาสำคัญถูกปล่อยออกจากรูปแบบยา",
+  "A drug moves from the small intestine into the blood. Which stage is this?": "ตัวยาเคลื่อนจากลำไส้เล็กเข้าสู่เลือด เป็นขั้นตอนใด?",
+  "Absorption is the movement of a drug from its site of administration into the bloodstream.": "การดูดซึมคือการที่ตัวยาเคลื่อนจากตำแหน่งที่ให้ยาเข้าสู่กระแสเลือด",
+  "Which example shows distribution?": "ตัวอย่างใดแสดงการกระจายยา?",
+  "A tablet dissolves.": "ยาเม็ดละลาย",
+  "Blood carries a drug to muscle tissue.": "เลือดพาตัวยาไปยังเนื้อเยื่อกล้ามเนื้อ",
+  "A drug leaves the body in urine.": "ตัวยาออกจากร่างกายทางปัสสาวะ",
+  "Distribution is the movement of a drug between blood and tissues.": "การกระจายยาคือการเคลื่อนที่ของตัวยาระหว่างเลือดกับเนื้อเยื่อ",
+  "Which organ is a major site where enzymes chemically change many drugs?": "อวัยวะใดเป็นแหล่งสำคัญที่เอนไซม์เปลี่ยนโครงสร้างทางเคมีของยาหลายชนิด?",
+  "The liver is a major site of drug metabolism. Some metabolism happens in other tissues too.": "ตับเป็นแหล่งสำคัญของการเปลี่ยนแปลงยา กระบวนการนี้เกิดขึ้นในเนื้อเยื่ออื่นได้ด้วย",
+  "A drug leaves the body in urine. Which stage does this illustrate?": "ตัวยาออกจากร่างกายทางปัสสาวะ เป็นขั้นตอนใด?",
+  "Excretion removes drugs or their breakdown products from the body. The kidneys help excrete many of them in urine.": "การขับยาออกเป็นการนำตัวยาหรือสารที่เกิดจากการเปลี่ยนแปลงยาออกจากร่างกาย ไตช่วยขับสารเหล่านี้หลายชนิดทางปัสสาวะ",
+  "True or false: A drug injected directly into a vein must first be absorbed from tissue before reaching the blood.": "ถูกหรือผิด: ยาที่ฉีดเข้าหลอดเลือดดำต้องถูกดูดซึมจากเนื้อเยื่อก่อนเข้าสู่เลือด",
+  "True": "ถูก",
+  "False": "ผิด",
+  "False. An intravenous (IV) injection puts the drug directly into the bloodstream.": "ผิด การฉีดเข้าหลอดเลือดดำ (IV) นำตัวยาเข้าสู่กระแสเลือดโดยตรง",
+  "A drug is injected under the skin. What happens before it reaches the bloodstream?": "เมื่อฉีดยาใต้ผิวหนัง จะเกิดอะไรขึ้นก่อนที่ตัวยาจะเข้าสู่กระแสเลือด?",
+  "It is swallowed.": "ตัวยาถูกกลืน",
+  "It is released from a tablet.": "ตัวยาถูกปลดปล่อยจากยาเม็ด",
+  "It is absorbed from the tissue under the skin.": "ตัวยาถูกดูดซึมจากเนื้อเยื่อใต้ผิวหนัง",
+  "A subcutaneous (SC) injection places the drug under the skin, where it must be absorbed to reach the bloodstream.": "การฉีดยาใต้ผิวหนัง (SC) นำตัวยาเข้าสู่เนื้อเยื่อใต้ผิวหนัง จากนั้นตัวยาจะถูกดูดซึมเข้าสู่กระแสเลือด",
+  "True or false: In the receptor lesson, an antagonist can bind to a receptor without activating it.": "ถูกหรือผิด: ในบทเรียนเรื่องตัวรับ สารต้านฤทธิ์สามารถจับตัวรับได้โดยไม่กระตุ้นตัวรับ",
+  "True. In the lesson, the antagonist occupies the receptor without activating it and can compete with an agonist.": "ถูก ในบทเรียนนี้สารต้านฤทธิ์จับตัวรับโดยไม่กระตุ้นตัวรับ และสามารถแย่งจับตัวรับกับสารกระตุ้นได้",
+  "In the Simulation graph, which point marks the peak blood amount?": "ในกราฟแบบจำลอง จุดใดแสดงปริมาณยาสูงสุดในเลือด?",
+  "Where the blood curve first rises.": "จุดที่เส้นกราฟปริมาณยาในเลือดเริ่มสูงขึ้น",
+  "The highest point on the blood curve.": "จุดสูงสุดของเส้นกราฟปริมาณยาในเลือด",
+  "Where the blood curve returns toward zero.": "จุดที่เส้นกราฟปริมาณยาในเลือดลดลงเข้าใกล้ศูนย์",
+  "The peak is the highest blood amount shown on the curve. The time at that point is the time to peak.": "ปริมาณยาสูงสุดในเลือดอ่านจากจุดสูงสุดของเส้นกราฟ เวลาที่จุดนั้นคือเวลาที่ปริมาณยาขึ้นถึงค่าสูงสุด",
+  "Put these steps in order for the example oral route. Use each step once.": "เรียงลำดับขั้นตอนของเส้นทางการให้ยาทางปากตามตัวอย่าง โดยใช้แต่ละขั้นตอนเพียงครั้งเดียว",
+  "The drug reaches the liver through portal blood.": "ตัวยาไปถึงตับผ่านเลือดในระบบหลอดเลือดพอร์ทัล",
+  "The tablet is swallowed.": "กลืนยาเม็ด",
+  "The drug enters the general circulation.": "ตัวยาเข้าสู่ระบบไหลเวียนเลือดทั่วร่างกาย",
+  "The drug is absorbed from the small intestine.": "ตัวยาถูกดูดซึมจากลำไส้เล็ก",
+  "The order is swallowing, absorption from the small intestine, travel to the liver through portal blood, then entry into the general circulation.": "ลำดับคือ กลืนยา ดูดซึมจากลำไส้เล็ก ไปยังตับผ่านเลือดในระบบหลอดเลือดพอร์ทัล แล้วเข้าสู่ระบบไหลเวียนเลือดทั่วร่างกาย",
+  "Check answers": "ตรวจคำตอบ",
+  "Try again": "ทำแบบทดสอบอีกครั้ง",
+  "Quiz": "แบบทดสอบ",
+  "Correct.": "ถูกต้อง",
+  "Incorrect.": "ยังไม่ถูกต้อง",
+  "Your score:": "คะแนนของคุณ:",
   "LADME Route Explorer · v3.2.2": "สำรวจเส้นทางยา LADME · v3.2.2",
   "Explorer": "สำรวจเส้นทางยา",
   "PHARMACOLOGY · ORAL / SC / IV · v3.2.2": "เภสัชวิทยา · กิน / SC / IV · v3.2.2",
@@ -2212,6 +2256,47 @@ if(document.body.nodeType===1){
     watchThaiUpdates();
   });
 }
+
+// The quiz is graded in the browser and keeps answers for the current page only.
+const ladmeQuiz = $('ladmeQuiz');
+ladmeQuiz.addEventListener('submit', event => {
+  event.preventDefault();
+  if ($('quizSubmit').disabled || !ladmeQuiz.reportValidity()) return;
+
+  const answers = new FormData(ladmeQuiz);
+  const questions = ladmeQuiz.querySelectorAll('.quiz-question');
+  let score = 0;
+
+  for (const question of questions) {
+    const controls = question.querySelectorAll('select, input:checked');
+    const answer = Array.from(controls, control => answers.get(control.name)).join(',');
+    const correct = answer === question.dataset.correct;
+    if (correct) score += 1;
+
+    question.querySelector('.quiz-verdict').textContent = correct ? 'Correct.' : 'Incorrect.';
+    question.querySelector('.quiz-feedback').hidden = false;
+    question.disabled = true;
+  }
+
+  $('quizScore').textContent = `Your score: ${score} / ${questions.length}`;
+  $('quizSubmit').disabled = true;
+  $('quizSubmit').hidden = true;
+  $('quizRetry').hidden = false;
+  $('quizScore').focus();
+});
+
+$('quizRetry').addEventListener('click', () => {
+  ladmeQuiz.reset();
+  for (const question of ladmeQuiz.querySelectorAll('.quiz-question')) {
+    question.disabled = false;
+    question.querySelector('.quiz-feedback').hidden = true;
+  }
+  $('quizScore').textContent = '';
+  $('quizSubmit').disabled = false;
+  $('quizSubmit').hidden = false;
+  $('quizRetry').hidden = true;
+  $('quizHeading').focus();
+});
 
 // Plain-language reason for a failed counter request. Every message starts with
 // "Counter unavailable" and states that the lesson is unaffected.

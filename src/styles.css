@@ -1522,7 +1522,7 @@ button,summary,a,input,select{
 .accumulation-comparisons{margin:16px 0;padding:14px;background:#f7f1e8;border-radius:12px}.accumulation-comparisons button{min-height:44px;white-space:normal}.accumulation-comparisons p{font-size:14px;line-height:1.6}
 
 /* Pharmacology lessons: independent responsive receptor experiment. */
-.learning-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.pd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.pd-cards article,.pd-chart-card{background:white;border:1px solid #c4d7cc;border-radius:15px;padding:20px;min-width:0}.pd-cards h3{margin-top:0}.pd-cards label{display:block;font-weight:650;margin:16px 0 7px}.pd-cards input[type=range],.pd-cards select{width:100%;min-height:44px}.pd-mode{display:flex;align-items:center;gap:10px;min-height:48px}.pd-mode input{width:20px;height:20px}.pd-presets{display:flex;flex-wrap:wrap;gap:8px}.pd-presets button{min-height:44px}.pd-glossary dt{font-weight:750;color:#40304c;margin-top:14px}.pd-glossary dd{margin:5px 0 15px;line-height:1.7}.pd-response{font-size:21px;font-weight:750;color:#583369}#pdChart,#pdReceptors{display:block;width:100%;height:auto}#pdReceptors{max-width:420px;margin:auto}.pd-chart-card{margin:20px 0}.pd-chart-card p{color:#294f54}
+.learning-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}.pd-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0}.pd-cards article,.pd-chart-card{background:white;border:1px solid #c4d7cc;border-radius:15px;padding:20px;min-width:0}.pd-cards h3{margin-top:0}.pd-cards label{display:block;font-weight:650;margin:16px 0 7px}.pd-cards input[type=range],.pd-cards select{width:100%;min-height:44px}.pd-mode{display:flex;align-items:center;gap:10px;min-height:48px}.pd-mode input{width:20px;height:20px}.pd-presets{display:flex;flex-wrap:wrap;gap:8px}.pd-presets button{min-height:44px}.pd-glossary dt{font-weight:750;color:#40304c;margin-top:14px}.pd-glossary dd{margin:5px 0 15px;line-height:1.7}.pd-response{font-size:21px;font-weight:750;color:#583369}#pdChart,#pdReceptors{display:block;width:100%;height:auto}#pdReceptors{max-width:420px;margin:auto}.pd-chart-card{margin:20px 0}.pd-chart-card p{color:#294f54}
 @media(max-width:700px){.pd-cards{grid-template-columns:1fr}.learning-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0}.learning-panel{scroll-margin-top:120px}.pd-cards article,.pd-chart-card{padding:16px}.pd-presets button{flex:1 1 130px}}
 
 .meaning-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}.meaning-nav button,.meaning-card button{min-height:44px}.meaning-step{background:white;border:1px solid #c4d7cc;border-radius:16px;padding:22px;margin:18px 0}.meaning-step>p{max-width:72ch}.meaning-card{background:#f2f6f3;border:1px solid #c4d7cc;padding:18px;border-radius:12px;margin:18px 0}.meaning-card label{display:block;font-weight:650;line-height:1.6;margin:12px 0}.meaning-card select,.meaning-card textarea{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;font:inherit;padding:10px;margin:12px 0;min-height:46px}.meaning-teacher{padding:18px;background:#f5f0e8;border-radius:12px;margin:20px 0}.meaning-teacher p{font-size:15px}#meaningPrintSheet{display:none}.meaning-step h3{scroll-margin-top:125px}.meaning-step details{padding:12px 0}.meaning-step button{white-space:normal}#meaningLab{min-width:0}
@@ -1582,3 +1582,39 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 .classroom-invite{border:1px solid #8da99b;border-left:5px solid #a47b24;background:#f7f1de;border-radius:12px;padding:18px;margin:20px 0}.classroom-invite h3{margin-top:0}.classroom-link{display:inline-flex;align-items:center;min-height:46px;border-radius:8px;background:#075f59;color:#fff;padding:10px 16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}.classroom-link:focus-visible{outline:3px solid #8a5200;outline-offset:3px}@media print{.classroom-invite{display:none}}
 
 .dose-response-card{margin:24px 0;padding:20px;background:#f7f2fa;border:1px solid #9c82aa;border-radius:14px}.dose-response-card label{display:block;font-weight:700}.dose-response-card input{width:100%;min-height:44px}.dose-response-card svg{width:100%;height:auto;display:block;max-width:640px}.dose-response-card .dose-note{font-size:15px}.dose-response-card summary{min-height:44px;padding:10px 0;cursor:pointer}@media(max-width:390px){.dose-response-card{padding:10px}.dose-response-card svg text{font-size:18px}}
+
+.quiz-form{max-width:780px}
+.quiz-question{
+  min-width:0;
+  margin:0 0 20px;
+  padding:12px 16px 16px;
+  border:1px solid #b7d6cb;
+  border-radius:12px;
+  background:#fff;
+}
+.quiz-question legend{padding:0 4px;font-weight:700}
+.quiz-choice{
+  display:flex;
+  min-height:44px;
+  gap:10px;
+  align-items:center;
+  padding:4px;
+}
+.quiz-choice input{flex:none;margin:0;accent-color:var(--teal)}
+.quiz-order{padding-inline-start:1.5rem;margin:0}
+.quiz-order li{margin-block:8px}
+.quiz-order label{display:block;font-size:.9rem}
+.quiz-order select{width:100%;min-height:44px}
+.quiz-feedback{
+  margin:10px 0 0;
+  padding:10px 12px;
+  color:#254b50;
+  background:#edf5f1;
+  border-inline-start:4px solid var(--teal);
+}
+.quiz-actions button{min-height:44px}
+.quiz-score{font-size:1.15rem;font-weight:750;color:#183c43}
+.quiz-score:empty{margin:0}
+#quizHeading,.quiz-score,.quiz-question input,.quiz-question select{
+  scroll-margin-top:calc(var(--learning-tabs-height,116px) + 12px)
+}
