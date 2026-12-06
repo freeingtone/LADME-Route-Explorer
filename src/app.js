@@ -1203,7 +1203,65 @@ if(typeof ResizeObserver!=='undefined'){
 
 // Offline English–Thai presentation catalogue. Does not alter model values or equations.
 const THAI_TEXT = Object.freeze({
-  "LADME quiz": "แบบทดสอบ LADME",
+  "High school": "มัธยมศึกษา",
+  "Undergraduate": "ปริญญาตรี",
+  "Quiz level": "ระดับแบบทดสอบ",
+  "High-school LADME quiz": "แบบทดสอบ LADME ระดับมัธยมศึกษา",
+  "Undergraduate LADME quiz": "แบบทดสอบ LADME ระดับปริญญาตรี",
+  "Apply pharmacokinetics and pharmacodynamics to 12 questions. Use the Simulation and Pharmacology tabs as references. Answer every question to see your score and explanations.": "ประยุกต์ใช้เภสัชจลนศาสตร์และเภสัชพลศาสตร์ในคำถาม 12 ข้อ ใช้แท็บแบบจำลองและเภสัชวิทยาเป็นแหล่งอ้างอิง ตอบให้ครบเพื่อดูคะแนนและคำอธิบาย",
+  "An oral formulation releases a drug more slowly. Assume the same dose, bioavailability and clearance under linear kinetics. What is most likely?": "รูปแบบยารับประทานปลดปล่อยตัวยาช้าลง โดยขนาดยา ชีวปริมาณออกฤทธิ์ และค่าการกำจัดยาเท่าเดิมภายใต้จลนศาสตร์เชิงเส้น ผลใดมีแนวโน้มเกิดขึ้นมากที่สุด?",
+  "Higher peak concentration and earlier time to peak.": "ความเข้มข้นสูงสุดเพิ่มขึ้นและถึงจุดสูงสุดเร็วขึ้น",
+  "Lower peak concentration and later time to peak, with the same total AUC.": "ความเข้มข้นสูงสุดลดลงและถึงจุดสูงสุดช้าลง โดย AUC รวมเท่าเดิม",
+  "The same peak and time to peak, with a larger total AUC.": "ความเข้มข้นสูงสุดและเวลาที่ถึงจุดสูงสุดเท่าเดิม โดย AUC รวมเพิ่มขึ้น",
+  "Slower input generally spreads exposure over more time. Total AUC from zero to infinity is unchanged because bioavailability, dose and clearance are fixed.": "การนำยาเข้าสู่กระแสเลือดช้าลงมักทำให้การสัมผัสยากระจายออกไปตามเวลา AUC รวมตั้งแต่ศูนย์ถึงอนันต์เท่าเดิม เพราะชีวปริมาณออกฤทธิ์ ขนาดยา และค่าการกำจัดยาคงที่",
+  "The fraction absorbed from the gut stays the same, but more drug is metabolized in the liver before reaching systemic circulation. What happens to oral bioavailability?": "สัดส่วนยาที่ดูดซึมจากทางเดินอาหารคงเดิม แต่ตับเปลี่ยนแปลงยามากขึ้นก่อนยาเข้าสู่ระบบไหลเวียนเลือดทั่วร่างกาย ชีวปริมาณออกฤทธิ์ทางปากจะเปลี่ยนอย่างไร?",
+  "It increases.": "เพิ่มขึ้น",
+  "It stays the same.": "เท่าเดิม",
+  "It decreases.": "ลดลง",
+  "Greater hepatic first-pass metabolism means a smaller fraction of the oral dose reaches systemic circulation as unchanged drug.": "เมื่อการเปลี่ยนแปลงยาที่ตับในรอบแรกเพิ่มขึ้น สัดส่วนของยาที่เข้าสู่ระบบไหลเวียนเลือดทั่วร่างกายในรูปเดิมจะลดลง",
+  "The same drug has a total concentration AUC of 72 mg·h/L after a 100 mg oral dose and 60 mg·h/L after a 50 mg IV dose. Assuming linear kinetics and the same clearance, calculate absolute oral bioavailability.": "ยาชนิดเดียวกันมี AUC รวมของความเข้มข้น 72 mg·h/L หลังรับประทาน 100 mg และ 60 mg·h/L หลังฉีดเข้าหลอดเลือดดำ 50 mg สมมติว่าจลนศาสตร์เป็นเชิงเส้นและค่าการกำจัดยาเท่ากัน จงคำนวณชีวปริมาณออกฤทธิ์สัมบูรณ์ทางปาก",
+  "Bioavailability (%)": "ชีวปริมาณออกฤทธิ์ (%)",
+  "F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60%. The dose correction is essential because the oral and IV doses differ.": "F = (72 ÷ 60) × (50 ÷ 100) × 100 = 60% ต้องปรับตามขนาดยา เพราะขนาดยารับประทานและฉีดเข้าหลอดเลือดดำต่างกัน",
+  "After an 80 mg IV dose, the total concentration AUC is 20 mg·h/L. Under linear pharmacokinetics, what is the systemic clearance?": "หลังฉีดยา 80 mg เข้าหลอดเลือดดำ AUC รวมของความเข้มข้นเท่ากับ 20 mg·h/L หากเภสัชจลนศาสตร์เป็นเชิงเส้น ค่าการกำจัดยาออกจากระบบไหลเวียนเลือดเท่ากับเท่าใด?",
+  "Clearance (L/h)": "ค่าการกำจัดยา (L/h)",
+  "For an IV dose, clearance = dose ÷ total concentration AUC = 80 mg ÷ 20 mg·h/L = 4 L/h.": "สำหรับการฉีดเข้าหลอดเลือดดำ ค่าการกำจัดยา = ขนาดยา ÷ AUC รวมของความเข้มข้น = 80 mg ÷ 20 mg·h/L = 4 L/h",
+  "In the Simulation, an oral formulation is still releasing drug at 24 hours. What is the main caveat when using its 0–24 h AUC ratio to estimate absolute bioavailability?": "ในแบบจำลอง ยารับประทานยังปลดปล่อยตัวยาอยู่ที่ 24 ชั่วโมง ข้อจำกัดหลักของการใช้อัตราส่วน AUC ช่วง 0–24 ชั่วโมงเพื่อประมาณชีวปริมาณออกฤทธิ์สัมบูรณ์คืออะไร?",
+  "The time window can miss late exposure, especially from the oral dose.": "ช่วงเวลานี้อาจไม่ครอบคลุมการสัมผัสยาในช่วงหลัง โดยเฉพาะจากยารับประทาน",
+  "AUC measures only the peak concentration.": "AUC วัดเฉพาะความเข้มข้นสูงสุด",
+  "Matching the two doses guarantees that all exposure is captured.": "การใช้ขนาดยาเท่ากันรับประกันว่าจะวัดการสัมผัสยาได้ครบทั้งหมด",
+  "AUC over a fixed window stops at 24 hours. If oral input is still ongoing, the oral and IV curves may miss different fractions of total exposure.": "AUC ในช่วงเวลาที่กำหนดสิ้นสุดที่ 24 ชั่วโมง หากยายังเข้าสู่กระแสเลือดหลังรับประทาน สัดส่วนการสัมผัสยาที่ตกหล่นจากกราฟของสองวิธีให้ยาอาจต่างกัน",
+  "In a simple oral model, release is fast and absorption is slower than elimination. What can control the terminal slope of the blood concentration curve?": "ในแบบจำลองยารับประทานอย่างง่าย การปลดปล่อยยาเร็วและการดูดซึมช้ากว่าการกำจัดยา กระบวนการใดอาจกำหนดความชันช่วงท้ายของกราฟความเข้มข้นยาในเลือด?",
+  "Only the intrinsic elimination rate.": "เฉพาะอัตราการกำจัดยาที่แท้จริง",
+  "The slow absorption rate.": "อัตราการดูดซึมที่ช้า",
+  "Only the administered dose.": "เฉพาะขนาดยาที่ให้",
+  "In flip-flop kinetics, slow absorption can dominate the terminal slope after oral dosing. The apparent terminal half-life can therefore reflect absorption.": "ในจลนศาสตร์แบบ flip-flop การดูดซึมที่ช้าอาจกำหนดความชันช่วงท้ายหลังให้ยาทางปาก ดังนั้นครึ่งชีวิตช่วงท้ายที่สังเกตได้อาจสะท้อนการดูดซึม",
+  "With repeated identical doses in a linear model, why can the second peak exceed the first?": "ในแบบจำลองเชิงเส้น เมื่อให้ยาขนาดเท่ากันซ้ำ ทำไมระดับยาสูงสุดครั้งที่สองจึงอาจสูงกว่าครั้งแรก?",
+  "The second dose necessarily has higher bioavailability.": "ยาครั้งที่สองมีชีวปริมาณออกฤทธิ์สูงขึ้นเสมอ",
+  "The first dose permanently stops metabolism.": "ยาครั้งแรกหยุดกระบวนการเปลี่ยนแปลงยาอย่างถาวร",
+  "Drug remaining from the first dose adds to the contribution from the second.": "ยาที่เหลือจากครั้งแรกสมทบกับยาจากครั้งที่สอง",
+  "Linear kinetics allow contributions from the two doses to add at the same time. Residual drug from earlier doses can lead to accumulation.": "ในจลนศาสตร์เชิงเส้น ปริมาณยาจากทั้งสองครั้ง ณ เวลาเดียวกันสามารถนำมารวมกันได้ ยาที่เหลือจากครั้งก่อนจึงอาจทำให้เกิดการสะสม",
+  "While net movement into tissue is occurring, drug also appears in urine. Which interpretation is correct?": "ขณะที่ตัวยาเคลื่อนเข้าสู่เนื้อเยื่อสุทธิ พบตัวยาในปัสสาวะด้วย ข้อใดอธิบายได้ถูกต้อง?",
+  "Distribution and excretion can occur at the same time.": "การกระจายยาและการขับยาออกเกิดพร้อมกันได้",
+  "Excretion can begin only after distribution is complete.": "การขับยาออกจะเริ่มได้เมื่อการกระจายยาสิ้นสุดแล้วเท่านั้น",
+  "Drug in urine shows that tissue distribution has stopped.": "การพบยาในปัสสาวะแสดงว่าการกระจายยาเข้าสู่เนื้อเยื่อหยุดแล้ว",
+  "LADME processes overlap. Blood can exchange drug with tissues while the kidneys excrete drug into urine.": "กระบวนการ LADME เกิดซ้อนกันได้ เลือดสามารถแลกเปลี่ยนตัวยากับเนื้อเยื่อขณะที่ไตขับยาออกทางปัสสาวะ",
+  "In the receptor model, two agonists both occupy nearly all receptors at high concentrations. One produces a lower maximal response. What best explains this?": "ในแบบจำลองตัวรับ ที่ความเข้มข้นสูง สารกระตุ้นตัวรับสองชนิดจับตัวรับเกือบทั้งหมด แต่ชนิดหนึ่งให้การตอบสนองสูงสุดต่ำกว่า ข้อใดอธิบายได้ดีที่สุด?",
+  "The lower-response agonist occupies more receptors.": "สารที่ให้การตอบสนองต่ำกว่าจับตัวรับได้มากกว่า",
+  "The lower-response agonist has lower efficacy in this system.": "สารที่ให้การตอบสนองต่ำกว่ามีความสามารถในการกระตุ้นตัวรับต่ำกว่าในระบบนี้",
+  "Receptor occupancy and response must always be equal.": "สัดส่วนตัวรับที่ถูกจับและระดับการตอบสนองต้องเท่ากันเสมอ",
+  "A partial agonist can occupy nearly all receptors and still produce a lower maximum than a full agonist in the same system.": "สารกระตุ้นตัวรับบางส่วนสามารถจับตัวรับได้เกือบทั้งหมด แต่ยังให้การตอบสนองสูงสุดต่ำกว่าสารกระตุ้นตัวรับเต็มที่ในระบบเดียวกัน",
+  "What does a reversible competitive antagonist do to the agonist concentration–response curve in the explorer’s equilibrium model?": "ในแบบจำลองสมดุลของเว็บนี้ สารต้านฤทธิ์แบบแข่งขันที่จับแบบผันกลับได้ส่งผลต่อกราฟความเข้มข้น–การตอบสนองของสารกระตุ้นอย่างไร?",
+  "It shifts the curve to the left.": "เลื่อนกราฟไปทางซ้าย",
+  "It lowers the attainable maximum even with enough agonist.": "ลดการตอบสนองสูงสุดที่ทำได้ แม้เพิ่มสารกระตุ้นจนเพียงพอ",
+  "It shifts the curve to the right while preserving the attainable maximum.": "เลื่อนกราฟไปทางขวา โดยยังให้การตอบสนองสูงสุดเท่าเดิมได้",
+  "More agonist is needed to achieve the same response because the two ligands compete. In this reversible model, sufficient agonist can still approach the original maximum.": "ต้องใช้สารกระตุ้นมากขึ้นเพื่อให้ได้การตอบสนองเดิม เพราะสารทั้งสองแย่งจับตัวรับ ในแบบจำลองที่การจับผันกลับได้ การเพิ่มสารกระตุ้นจนเพียงพอยังทำให้การตอบสนองเข้าใกล้ค่าสูงสุดเดิมได้",
+  "The Simulation reports 60% intended effect and 20% unwanted effect. How should these percentages be read?": "แบบจำลองรายงานผลที่ต้องการ 60% และผลที่ไม่ต้องการ 20% ควรอ่านค่าร้อยละเหล่านี้อย่างไร?",
+  "Each percentage is relative to that effect’s own modeled maximum.": "แต่ละร้อยละคิดเทียบกับค่าสูงสุดของผลชนิดนั้นในแบบจำลอง",
+  "They are the percentages of patients experiencing each effect.": "เป็นร้อยละของผู้ป่วยที่เกิดผลแต่ละชนิด",
+  "Subtracting the percentages measures clinical benefit.": "นำค่าร้อยละมาลบกันเพื่อวัดประโยชน์ทางคลินิกได้",
+  "The curves are normalized to separate maxima. Their percentages describe modeled responses on different scales.": "กราฟแต่ละเส้นคิดเทียบกับค่าสูงสุดของตัวเอง ร้อยละจึงแสดงการตอบสนองในแบบจำลองบนคนละมาตราส่วน",
+  "True or false: Two routes with the same total concentration AUC must also have the same peak concentration and time to peak.": "ถูกหรือผิด: วิธีให้ยาสองวิธีที่มี AUC รวมของความเข้มข้นเท่ากัน ต้องมีความเข้มข้นสูงสุดและเวลาที่ถึงจุดสูงสุดเท่ากันด้วย",
+  "False. AUC measures total exposure, so curves with different shapes, heights and peak times can have the same area.": "ผิด AUC วัดการสัมผัสยารวม กราฟที่มีรูปร่าง ความสูง และเวลาที่ถึงจุดสูงสุดต่างกันจึงอาจมีพื้นที่ใต้กราฟเท่ากัน",
   "Test what you learned about how medicines enter the body, travel through it, and produce effects. Answer all 10 questions to see your score and explanations.": "ทบทวนว่ายาเข้าสู่ร่างกาย เดินทาง และออกฤทธิ์อย่างไร ตอบให้ครบ 10 ข้อเพื่อดูคะแนนและคำอธิบาย",
   "A swallowed tablet breaks apart and releases its active ingredient. Which LADME stage is this?": "ยาเม็ดที่กลืนลงไปแตกตัวและปลดปล่อยตัวยาสำคัญ เป็นขั้นตอนใดของ LADME?",
   "Liberation": "การปลดปล่อยยา",
@@ -2257,46 +2315,66 @@ if(document.body.nodeType===1){
   });
 }
 
-// The quiz is graded in the browser and keeps answers for the current page only.
-const ladmeQuiz = $('ladmeQuiz');
-ladmeQuiz.addEventListener('submit', event => {
-  event.preventDefault();
-  if ($('quizSubmit').disabled || !ladmeQuiz.reportValidity()) return;
+// Each quiz is graded in the browser and retains its own attempt for the current page.
+function setupQuiz(suffix) {
+  const form = $('ladmeQuiz' + suffix);
+  const scoreOutput = $('quizScore' + suffix);
+  const submit = $('quizSubmit' + suffix);
+  const retry = $('quizRetry' + suffix);
 
-  const answers = new FormData(ladmeQuiz);
-  const questions = ladmeQuiz.querySelectorAll('.quiz-question');
-  let score = 0;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (submit.disabled || !form.reportValidity()) return;
 
-  for (const question of questions) {
-    const controls = question.querySelectorAll('select, input:checked');
-    const answer = Array.from(controls, control => answers.get(control.name)).join(',');
-    const correct = answer === question.dataset.correct;
-    if (correct) score += 1;
+    const questions = form.querySelectorAll('.quiz-question');
+    let score = 0;
 
-    question.querySelector('.quiz-verdict').textContent = correct ? 'Correct.' : 'Incorrect.';
-    question.querySelector('.quiz-feedback').hidden = false;
-    question.disabled = true;
-  }
+    for (const question of questions) {
+      const controls = question.querySelectorAll('select, input:checked, input[type="number"]');
+      const answer = Array.from(controls, control =>
+        control.type === 'number' ? control.valueAsNumber : control.value
+      ).join(',');
+      const correct = answer === question.dataset.correct;
+      if (correct) score += 1;
 
-  $('quizScore').textContent = `Your score: ${score} / ${questions.length}`;
-  $('quizSubmit').disabled = true;
-  $('quizSubmit').hidden = true;
-  $('quizRetry').hidden = false;
-  $('quizScore').focus();
-});
+      question.querySelector('.quiz-verdict').textContent = correct ? 'Correct.' : 'Incorrect.';
+      question.querySelector('.quiz-feedback').hidden = false;
+      question.disabled = true;
+    }
 
-$('quizRetry').addEventListener('click', () => {
-  ladmeQuiz.reset();
-  for (const question of ladmeQuiz.querySelectorAll('.quiz-question')) {
-    question.disabled = false;
-    question.querySelector('.quiz-feedback').hidden = true;
-  }
-  $('quizScore').textContent = '';
-  $('quizSubmit').disabled = false;
-  $('quizSubmit').hidden = false;
-  $('quizRetry').hidden = true;
-  $('quizHeading').focus();
-});
+    scoreOutput.textContent = `Your score: ${score} / ${questions.length}`;
+    submit.disabled = true;
+    submit.hidden = true;
+    retry.hidden = false;
+    scoreOutput.focus();
+  });
+
+  retry.addEventListener('click', () => {
+    form.reset();
+    for (const question of form.querySelectorAll('.quiz-question')) {
+      question.disabled = false;
+      question.querySelector('.quiz-feedback').hidden = true;
+    }
+    scoreOutput.textContent = '';
+    submit.disabled = false;
+    submit.hidden = false;
+    retry.hidden = true;
+    $('quizHeading' + suffix).focus();
+  });
+}
+
+const quizLevels = ['High', 'Undergraduate'];
+for (const level of quizLevels) {
+  $('quizLevel' + level).addEventListener('click', () => {
+    for (const option of quizLevels) {
+      const selected = option === level;
+      $('quizLevel' + option).setAttribute('aria-pressed', String(selected));
+      $('quiz' + option + 'Section').hidden = !selected;
+    }
+  });
+}
+setupQuiz('');
+setupQuiz('Undergraduate');
 
 // Plain-language reason for a failed counter request. Every message starts with
 // "Counter unavailable" and states that the lesson is unaffected.

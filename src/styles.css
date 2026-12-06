@@ -1583,6 +1583,9 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 
 .dose-response-card{margin:24px 0;padding:20px;background:#f7f2fa;border:1px solid #9c82aa;border-radius:14px}.dose-response-card label{display:block;font-weight:700}.dose-response-card input{width:100%;min-height:44px}.dose-response-card svg{width:100%;height:auto;display:block;max-width:640px}.dose-response-card .dose-note{font-size:15px}.dose-response-card summary{min-height:44px;padding:10px 0;cursor:pointer}@media(max-width:390px){.dose-response-card{padding:10px}.dose-response-card svg text{font-size:18px}}
 
+.quiz-levels{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.quiz-levels button{min-height:44px}
+.quiz-levels button[aria-pressed=true]{background:#e0f1eb;border-color:var(--teal)}
 .quiz-form{max-width:780px}
 .quiz-question{
   min-width:0;
@@ -1601,6 +1604,17 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
   padding:4px;
 }
 .quiz-choice input{flex:none;margin:0;accent-color:var(--teal)}
+.quiz-number{display:block;margin-bottom:4px;font-size:.9rem}
+.quiz-number-input{
+  font:inherit;
+  color:inherit;
+  width:12rem;
+  max-width:100%;
+  min-height:44px;
+  padding:8px;
+  border:1px solid #6a827a;
+  border-radius:8px;
+}
 .quiz-order{padding-inline-start:1.5rem;margin:0}
 .quiz-order li{margin-block:8px}
 .quiz-order label{display:block;font-size:.9rem}
@@ -1615,6 +1629,6 @@ html[lang=th] svg text{font-family:Tahoma,"Noto Sans Thai",sans-serif}
 .quiz-actions button{min-height:44px}
 .quiz-score{font-size:1.15rem;font-weight:750;color:#183c43}
 .quiz-score:empty{margin:0}
-#quizHeading,.quiz-score,.quiz-question input,.quiz-question select{
+#quizHeading,#quizHeadingUndergraduate,.quiz-score,.quiz-question input,.quiz-question select{
   scroll-margin-top:calc(var(--learning-tabs-height,116px) + 12px)
 }
